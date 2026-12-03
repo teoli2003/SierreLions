@@ -1,0 +1,11 @@
+{{- $src := .Get "src" -}}
+{{- $alt := .Get "alt" | default "" -}}
+{{- if strings.HasPrefix $src "http" -}}
+  <img src="{{ $src }}" alt="{{ $alt }}">
+{{- else if resources.Get $src -}}
+  {{- with resources.Get $src -}}
+    <img src="{{ .RelPermalink }}" alt="{{ $alt }}">
+  {{- end -}}
+{{- else -}}
+  <img src="{{ ($src | strings.TrimPrefix "/") | relURL }}" alt="{{ $alt }}">
+{{- end -}}
