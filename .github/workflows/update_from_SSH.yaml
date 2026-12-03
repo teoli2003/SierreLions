@@ -59,7 +59,7 @@ jobs:
 
       - name: Commit and push markdown changes in content/equipes/
         run: |
-          git add -- "content/equipes/**/*.md"
+          git add -- "content/equipes/*.md" || true
 
           if git diff --staged --quiet; then
             echo "No modification detected in content/equipes/*.md. No commit."
