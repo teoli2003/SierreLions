@@ -1,0 +1,8 @@
+{{ define "main" }}
+<section class="page-banner">
+  <div class="container"><p class="eyebrow">{{ .Section | humanize }}</p><h1>{{ .Title }}</h1>{{ with .Description }}<p>{{ . }}</p>{{ end }}</div>
+</section>
+<section class="section container content">
+  {{ .Content }}
+</section>
+{{ end }}

@@ -1,0 +1,212 @@
+
+{{/*
+  Galerie d'images Hugo
+  Images : assets/images/galerie/
+*/}}
+
+{{ $images := resources.Match "images/galerie/*" }}
+{{ $images = sort $images "Name" "desc"}}
+
+<div class="hugo-gallery" id="hugo-gallery">
+
+  {{ range $index, $image := $images }}
+
+    {{ $thumb := $image.Resize "480x webp q80" }}
+    {{ $large := $image.Resize "1800x webp q85" }}
+
+    <div class="hugo-gallery-item">
+      <img
+        src="{{ $thumb.RelPermalink }}"
+        alt="{{ $image.Name }}"
+        loading="lazy"
+        decoding="async"
+        data-full="{{ $large.RelPermalink }}"
+        data-index="{{ $index }}"
+        width="{{ $thumb.Width }}"
+        height="{{ $thumb.Height }}"
+        onclick="hugoGalleryOpen(this)"
+      >
+    </div>
+
+  {{ end }}
+
+</div>
+
+<!-- Lightbox -->
+<div id="hugo-lightbox" class="hugo-lightbox"
+     onclick="hugoGalleryClose(event)"
+     aria-hidden="true">
+
+  <button class="hugo-lightbox-close"
+          onclick="hugoGalleryHide()"
+          aria-label="Fermer">&times;</button>
+
+  <button class="hugo-lightbox-prev"
+          onclick="hugoGalleryNavigate(-1, event)"
+          aria-label="Image précédente">&#10094;</button>
+
+  <img id="hugo-lightbox-image" src="" alt="">
+
+  <button class="hugo-lightbox-next"
+          onclick="hugoGalleryNavigate(1, event)"
+          aria-label="Image suivante">&#10095;</button>
+
+  <div id="hugo-lightbox-counter"></div>
+
+</div>
+
+<style>
+.hugo-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.hugo-gallery-item {
+  overflow: hidden;
+  border-radius: 6px;
+  aspect-ratio: 4 / 3;
+  background: #eee;
+}
+
+.hugo-gallery-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: zoom-in;
+  transition: transform .3s ease;
+}
+
+.hugo-gallery-item img:hover {
+  transform: scale(1.06);
+}
+
+/* Lightbox */
+.hugo-lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0,0,0,.94);
+  align-items: center;
+  justify-content: center;
+}
+
+.hugo-lightbox.active {
+  display: flex;
+}
+
+.hugo-lightbox img {
+  max-width: 88vw;
+  max-height: 85vh;
+  object-fit: contain;
+}
+
+.hugo-lightbox button {
+  position: absolute;
+  color: white;
+  background: transparent;
+  border: 0;
+  font-size: 40px;
+  cursor: pointer;
+  padding: 10px;
+}
+
+.hugo-lightbox-close {
+  top: 15px;
+  right: 25px;
+}
+
+.hugo-lightbox-prev {
+  left: 15px;
+}
+
+.hugo-lightbox-next {
+  right: 15px;
+}
+
+#hugo-lightbox-counter {
+  position: absolute;
+  bottom: 15px;
+  color: white;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .hugo-gallery {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 7px;
+  }
+
+  .hugo-lightbox img {
+    max-width: 96vw;
+    max-height: 80vh;
+  }
+
+  .hugo-lightbox button {
+    font-size: 30px;
+  }
+}
+</style>
+
+<script>
+(function() {
+  const gallery = document.getElementById('hugo-gallery');
+  const lightbox = document.getElementById('hugo-lightbox');
+  const image = document.getElementById('hugo-lightbox-image');
+  const counter = document.getElementById('hugo-lightbox-counter');
+
+  if (!gallery || !lightbox || gallery.dataset.initialized) return;
+  gallery.dataset.initialized = 'true';
+
+  const items = Array.from(
+    gallery.querySelectorAll('img[data-full]')
+  );
+
+  let current = 0;
+
+  window.hugoGalleryOpen = function(element) {
+    current = Number(element.dataset.index);
+    showImage();
+    lightbox.classList.add('active');
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  };
+
+  function showImage() {
+    image.src = items[current].dataset.full;
+    image.alt = items[current].alt;
+    counter.textContent = (current + 1) + ' / ' + items.length;
+  }
+
+  window.hugoGalleryNavigate = function(direction, event) {
+    if (event) event.stopPropagation();
+    current = (current + direction + items.length) % items.length;
+    showImage();
+  };
+
+  window.hugoGalleryHide = function() {
+    lightbox.classList.remove('active');
+    lightbox.setAttribute('aria-hidden', 'true');
+    image.src = '';
+    document.body.style.overflow = '';
+  };
+
+  window.hugoGalleryClose = function(event) {
+    if (event.target === lightbox) {
+      window.hugoGalleryHide();
+    }
+  };
+
+  document.addEventListener('keydown', function(event) {
+    if (!lightbox.classList.contains('active')) return;
+
+    if (event.key === 'Escape') window.hugoGalleryHide();
+    if (event.key === 'ArrowRight') window.hugoGalleryNavigate(1);
+    if (event.key === 'ArrowLeft') window.hugoGalleryNavigate(-1);
+  });
+
+})();
+</script>

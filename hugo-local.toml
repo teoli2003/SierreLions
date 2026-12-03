@@ -1,0 +1,7 @@
+baseURL = "/"
+relativeURLs = true
+uglyURLs = true
+canonifyURLs = false
+
+[params]
+  logo = "images/sierre-logo.png"

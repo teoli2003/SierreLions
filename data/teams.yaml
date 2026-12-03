@@ -1,0 +1,27 @@
+- title: "1ère équipe"
+  description: "Compétition, intensité et ambition."
+  page: "premiere"
+
+- title: "La réserve"
+  description: "Notre deuxième équipe. Le collectif et le plaisir du jeu."
+  page: "equipe2"
+
+- title: "U18"
+  description: "Formation, progression et passion. Pour garçons et filles."
+  page: "u18"
+
+- title: "U12"
+  description: "L'apprentissage! En collaboration avec Dorénaz. Pour garçons et filles."
+  page: "u12"
+
+- title: "U9"
+  description: "L'initiation! En collaboration avec Dorénaz. Pour garçons et filles."
+  page: "u9"
+
+- title: "Vétérans"
+  description: "Les anciens se donnent, puis font la fête."
+  page: "veterans"
+
+- title: "Équipe féminine"
+  description: "Une équipe et une ambition."
+  page: "feminine"

@@ -1,0 +1,20 @@
+{{ define "main" }}
+<section class="page-banner">
+  <div class="container"><p class="eyebrow">{{ .Section | humanize }}</p><h1>{{ .Title }}</h1>{{ with .Description }}<p>{{ . }}</p>{{ end }}</div>
+</section>
+
+<section class="section container">
+    {{ .Content }}
+</section>
+
+<section class="section container" aria-labelledby="partners-title">
+    <div class="section-heading"><h2 id="partners-title">Nos <span>partenaires "OR"</span></h2></div>
+    {{ partial "sponsors.html" (dict "type" "or") }}
+</section>
+
+<section class="section container" aria-labelledby="partners-title">
+    <div class="section-heading"><h2 id="partners-title">Nos <span>partenaires "ROUGE"</span></h2>></div>
+    {{ partial "sponsors.html" (dict "type" "rouge") }}
+
+</section>
+{{ end }}

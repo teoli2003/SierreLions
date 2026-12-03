@@ -1,0 +1,54 @@
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <h3>Sierre Lions</h3>
+      <p>Le club, la passion, le collectif.</p>
+      <p>
+        <a target="_blank" href="{{ site.Params.instagram }}">Instagram</a> ·
+        <a target="_blank" href="{{ site.Params.facebook }}">Facebook</a>
+      </p>
+    </div>
+
+    <div>
+      <h3>Nos équipes</h3>
+      <ul>
+        {{ range hugo.Data.teams }}
+          {{ $team := . }}
+          {{ $page := site.GetPage (printf "/equipes/%s" .page) }}
+          {{ with $page }}
+            <li>
+              <a href="{{ .RelPermalink }}">{{ $team.title }}</a>
+            </li>
+          {{ end }}
+        {{ end }}
+      </ul>
+    </div>
+
+    <div>
+      <h3>Contact</h3>
+      <ul>
+        <li>
+          <a href="{{ (site.GetPage "rejoins-nous").RelPermalink }}">Rejoins-nous</a>
+        </li>
+        <li>
+          <a href="{{ (site.GetPage "sponsors").RelPermalink }}">Sponsoring</a>
+        </li>
+        <li>
+          <a href="{{ (site.GetPage "stade").RelPermalink }}">Stade</a>
+        </li>
+        <li>
+          <a href="{{ (site.GetPage "gallery").RelPermalink }}">Galerie</a>
+        </li>
+        <li>
+          <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <span>© {{ now.Year }} Sierre Lions</span>
+    <a href="{{ (site.GetPage "mentions").RelPermalink }}">Mentions légales · Protection des données</a>
+  </div>
+</footer>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sierre Lions — club de streethockey. Toutes nos équipes, résultats, actualités et recrutement.">
+  <title>Sierre Lions — Street Hockey</title>
+  <link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
+  <link rel="icon" href="{{ "images/favicon.ico" | relURL }}" sizes="any">
+</head>
+<body>
+{{ partial "header.html" . }}
+<main>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Sierre · Street Hockey · National League</div>
+        <h1>Un club.<span>Une meute.</span></h1>
+        <p>La passion du streethockey, l'énergie du soleil sierrois et l'ambition de rugir ensemble. Bienvenue chez les Sierre Lions.</p>
+        <a class="btn" href="#teams-title">Découvrir nos équipes</a>
+        <a class="btn btn-outline" href="{{ (site.GetPage "rejoins-nous").RelPermalink }}">Rejoins la meute</a>
+      </div>
+      <div class="hero-art" aria-label="Visuel de marque Sierre Lions">
+        <div class="glow"></div>
+        <img class="brand-mark" width="300" src="{{ "images/sierre-logo.png" | relURL }}" alt="">
+      </div>
+    </div>
+  </section>
+  
+{{ partial "news.html" (dict
+    "date" now
+    "page" "main"
+) }}
+
+  {{ $premiere := site.GetPage "equipes/premiere" }}
+  {{ $title := $premiere.Title }}
+  {{ with index $premiere.Params.fixtures 0 }}
+  <section class="section container" aria-labelledby="match-title">
+    <div class="section-heading"><h2 id="match-title">Le prochain <span>match</span> de la première équipe</h2></div>
+    {{ if in (.venue | default "") "Sierre" }}
+      {{- partial "match-card.html" (dict
+        "type" (.type | default "Amical")
+        "date" (.date | default "À confirmer")
+        "home" (strings.TrimSuffix " 1" $title)
+        "away" (strings.TrimSuffix " 1" .opponent | default "Adversaire à déterminer")
+        "venue" (.venue | default "Lieu à préciser")
+      ) -}}
+    {{ else }}
+      {{- partial "match-card.html" (dict
+        "type" (.type | default "Amical")
+        "date" (.date | default "À confirmer")
+        "home" (strings.TrimSuffix " 1" .opponent | default "Adversaire à déterminer")
+        "away" (strings.TrimSuffix " 1" $title)
+        "venue" (.venue | default "Lieu à préciser")
+      ) -}}
+    {{ end }}
+  </section>
+  {{ end }}
+
+  <section class="section container" aria-labelledby="match-title">
+    <div class="section-heading"><h2 id="match-title">Notre <span>Palmarès</span></h2></div>
+    <ul>
+      <li>5× champions de Suisse, en 2003, 2004, 2005, 2023 et 2025</li>
+    <li>3× vainqueurs de la coupe de Suisse, en 2008, 2017 et 2024.</li>
+    </ul>
+  </section>
+  <section class="section container" aria-labelledby="teams-title">
+  <div class="section-heading">
+    <h2 id="teams-title">Nos <span>équipes</span></h2>
+    <p>La même passion à tous les niveaux</p>
+  </div>
+
+  <div class="team-grid">
+    {{ range hugo.Data.teams }}
+      <a class="team-card" href="{{ .url | relURL }}">
+        <h3>{{ .title }}</h3>
+        <p>{{ .description }}</p>
+      </a>
+    {{ end }}
+  </div>
+  </section>
+
+  <section class="join-band">
+    <div class="container join-inner"><h2>Prêt à rugir<br>avec nous ?</h2><a class="btn" href="{{ (site.GetPage "rejoins-nous").RelPermalink }}">Rejoins-nous</a></div>
+  </section>
+  <section class="section container" aria-labelledby="partners-title">
+    <div class="section-heading"><h2 id="partners-title">Nos <span>partenaires "OR"</span></h2><p>Merci à toutes celles et tous ceux qui soutiennent le club!</p></div>
+    {{ partial "sponsors.html" (dict "type" "or") }}
+    <div style="margin-top: 30px;">
+      <a href="{{ (site.GetPage "sponsors").RelPermalink }}" class="btn btn-secondary">Devenir partenaire</a>
+    </div>
+  </section>
+</main>
+
+{{ partial "footer.html" . }}
+
+</body>
+</html>

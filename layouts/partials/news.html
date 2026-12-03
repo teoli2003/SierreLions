@@ -1,0 +1,97 @@
+
+{{- /*
+  Partial : news.html
+
+  Paramètres :
+    .date : date courante (time.Time)
+    .page : identifiant ou liste d'identifiants de la page
+            (main, premier, ["U12", "Juniors"], etc.)
+
+  Dates YAML au format ISO 8601 avec fuseau horaire.
+*/ -}}
+
+{{- /* Récupération des paramètres */ -}}
+{{- $currentDate := .date -}}
+{{- $currentPage := .page -}}
+
+{{- /* Normaliser l'identifiant en liste */ -}}
+{{- $currentPages := slice -}}
+{{- if reflect.IsSlice $currentPage -}}
+  {{- $currentPages = $currentPage -}}
+{{- else if $currentPage -}}
+  {{- $currentPages = slice $currentPage -}}
+{{- end -}}
+
+{{- /* Trier les news par date de début décroissante */ -}}
+{{- $sortedNews := sort hugo.Data.news "startdate" "desc" -}}
+
+{{- $visibleNews := slice -}}
+
+{{- range $sortedNews -}}
+
+  {{- /* Conversion des dates */ -}}
+  {{- $startDate := time.AsTime .startdate -}}
+  {{- $endDate := time.AsTime .enddate -}}
+
+  {{- /* Vérifier que la date courante est dans l'intervalle */ -}}
+  {{- $dateIsValid := and
+    (ge $currentDate.Unix $startDate.Unix)
+    (le $currentDate.Unix $endDate.Unix)
+  -}}
+
+  {{- /* Vérifier la visibilité */ -}}
+  {{- $newsVisibility := .visibility -}}
+  {{- $isVisible := in $newsVisibility "all" -}}
+
+  {{- if not $isVisible -}}
+    {{- range $currentPages -}}
+      {{- if in $newsVisibility . -}}
+        {{- $isVisible = true -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- if and $dateIsValid $isVisible -}}
+    {{- $visibleNews = $visibleNews | append . -}}
+  {{- end -}}
+
+{{- end -}}
+
+{{- /* Affichage uniquement si des news sont disponibles */ -}}
+{{- with $visibleNews -}}
+
+<section class="section container club-news">
+
+  <div class="club-news__heading">
+    <h2>Actualités <span>du club</span></h2>
+  </div>
+
+  <div class="club-news__list">
+
+    {{- range . -}}
+
+    <article class="club-news__item">
+
+      {{- with .image -}}
+      <div class="club-news__image">
+        <img
+          src="{{ . | relURL }}"
+          alt=""
+          loading="lazy"
+        >
+      </div>
+      {{- end -}}
+
+      <div class="club-news__content">
+        {{ .content | markdownify }}
+      </div>
+
+    </article>
+
+    {{- end -}}
+
+  </div>
+
+</section>
+
+{{- end -}}

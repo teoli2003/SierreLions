@@ -1,0 +1,18 @@
+baseURL = "https://www.sierre-lions.ch/"
+locale = "fr"
+timeZone = "Europe/Zurich"
+title = "Sierre Lions"
+enableRobotsTXT = true
+disableHugoGeneratorInject = true
+disableKinds = ["section", "taxonomy", "term"]
+
+[params]
+  clubName = "Sierre Lions"
+  description = "Club de streethockey Sierre Lions"
+  instagram = "https://www.instagram.com/sierre_lions/"
+  facebook = "https://www.facebook.com/Sierre.Lions/"
+  logo = "/images/sierre-logo.png"
+  email = "secretariat@sierre-lions.ch"
+
+[markup.goldmark.renderer]
+  unsafe = true

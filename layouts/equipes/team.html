@@ -1,0 +1,220 @@
+
+{{ define "main" }}
+<section class="page-banner">
+  <div class="container">
+    <p class="eyebrow">Nos équipes</p>
+    <div class="team-hero">
+      <div class="team-hero__content">
+        <h1>{{ (strings.TrimSuffix " 1" .Title) }}</h1>
+
+        {{ with .Description }}
+        <p>{{ . }}</p>
+        {{ end }}
+
+        {{ .Content }}
+      </div>
+      {{ with .Params.heroImage }}
+        <div class="team-hero__image">
+        <img src="{{ strings.TrimPrefix "/" . | relURL }}" alt="Logo de {{ $.Title }}">
+      </div>
+    {{ end }}
+    </div>
+
+  
+</div>
+</section>
+<!-- News -->
+{{ partial "news.html" (dict "date" now "page" .Params.newsId) }}
+
+<section class="section container">
+
+  <!-- PROCHAIN MATCH -->
+  
+
+  {{ $title := .Title }}
+  {{ with index .Params.fixtures 0 }}
+    <div class="section-heading">
+    <h2>Prochain <span>match</span></h2>
+    </div>
+    {{ if in (.venue | default "") "Sierre" }}
+      {{ partial "match-card.html" (dict
+        "type" (.type | default "Amical")
+        "date" (.date | default "À confirmer")
+        "home" (strings.TrimSuffix " 1" $title)
+        "away" (strings.TrimSuffix " 1" .opponent | default "Adversaire à déterminer")
+        "venue" (.venue | default "Lieu à préciser")
+      ) }}
+    {{ else }}
+      {{ partial "match-card.html" (dict
+        "type" (.type | default "Amical")
+        "date" (.date | default "À confirmer")
+        "home" (strings.TrimSuffix " 1" .opponent | default "Adversaire à déterminer")
+        "away" (strings.TrimSuffix " 1" $title)
+        "venue" (.venue | default "Lieu à préciser")
+      ) }}
+    {{ end }}
+
+  {{ end }}
+
+  
+
+  <!-- CALENDRIER -->
+  
+  {{ with .Params.fixtures }}      
+  <h2>Calendrier</h2>
+  <div class="table-wrap">
+    <table class="table-striped">
+      <thead>
+        <tr>
+          <th>Date & Heure</th>
+          <th>Adversaire</th>
+          <th>Lieu du match</th>
+          <th>Compétition</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{ range . }}
+        <tr>
+          <td>{{ .date }}</td>
+          <td>{{ (strings.TrimSuffix " 1" .opponent) }}</td>
+          <td>
+            {{ (.venue | default "À préciser") }}
+          </td>
+          <td>
+            {{ if eq .type "championship" }}
+              Championnat
+            {{ else if eq .type "cup" }}
+              Coupe
+            {{ else }}
+              Amical
+            {{ end }}
+          </td>
+        </tr>
+        {{ end }}
+      </tbody>
+    </table>
+  </div>
+  {{ end }}
+<!-- RESULTATS -->
+  {{ with .Params.results }}
+  <h2>Résultats</h2>
+  <div class="table-wrap">
+    <table class="table-striped">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Match</th>
+          <th>Compétition</th>
+          <th class="number-pair-heading">Score</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {{ range . }}
+        <tr>
+          <td>{{ .date }}</td>
+          <td>{{ if eq .venueType "domicile" }}
+            {{ (strings.TrimSuffix " 1" $title) | upper}} - {{ (strings.TrimSuffix " 1" .opponent) }}
+            {{ else }}
+            {{ (strings.TrimSuffix " 1" .opponent) }} - {{ (strings.TrimSuffix " 1" $title) | upper}}
+            {{ end }}
+          </td>
+          <td>
+            {{ if eq .type "championship" }}
+              Championnat
+            {{ else if eq .type "cup" }}
+              Coupe
+            {{ else }}
+              Amical
+            {{ end }}
+          </td>
+          <td class="number-pair-cell">
+            {{ $scoreParts := strings.Split (strings.TrimSpace .score) "—" }}
+            <span class="number-pair">
+              <span>{{ strings.TrimSpace (index $scoreParts 0) }}</span>
+              <span class="number-pair__dash">—</span>
+              <span>{{ strings.TrimSpace (index $scoreParts 1) }}</span>
+            </span>
+          </td>
+          <td>
+            {{ with .gameNr }}
+              <a target="_blank" href="https://www.swiss-streethockey.ch/fr/game-center/game-details/?spielnr={{ . }}">details</a>
+            {{ end }}
+          </td>
+        </tr>
+        {{ end }}
+      </tbody>
+    </table>
+  </div>
+  {{ end }}
+
+<!-- CLASSEMENT -->
+  {{ with .Params.standings }}
+  <h2>Classement</h2>
+  <div class="table-wrap">
+  <table class="table-striped">
+    <thead>
+      <tr>
+        <th></th>
+        <th>Équipe</th>
+        <th class="column-center">Matchs joués</th>
+        <th class="number-pair-heading">Goal average</th>
+        <th class="column-center">Points</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{ range . }}
+      <tr{{ if eq (strings.TrimSuffix " 1" .team) (strings.TrimSuffix " 1" $title) }} class="current-team"{{ end }}>
+        <td>{{ .position }}</td>
+        <td>{{ strings.TrimSuffix " 1" .team }}</td>
+        <td class="column-center">{{ .games }}</td>
+        <td class="number-pair-cell">
+          {{ $goalAvgParts := strings.Split (strings.TrimSpace .goalAvg) "-" }}
+          <span class="number-pair">
+            <span>{{ strings.TrimSpace (index $goalAvgParts 0) }}</span>
+            <span class="number-pair__dash">-</span>
+            <span>{{ strings.TrimSpace (index $goalAvgParts 1) }}</span>
+          </span>
+        </td>
+        <td class="column-center">{{ .points }}</td>
+      </tr>
+      {{ end }}
+    </tbody>
+  </table>
+  </div>
+  {{ end }}
+
+<!-- TOP SCORERS -->
+  {{ with .Params.topScorers }}
+  <h2>TOP SCORERS</h2>
+  <div class="table-wrap">
+  <table class="table-striped">
+    <thead>
+      <tr>
+        <th></th>
+        <th>Nom</th>
+        <th class="column-center">Matchs joués</th>
+        <th class="column-center">Goals</th>
+        <th class="column-center">Assists</th>
+        <th class="column-center">Points</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{ range $index, $element := . }}
+      <tr>
+        <td>{{ add $index 1 }}</td>
+        <td>{{ $element.name }}</td>
+        <td class="column-center">{{ $element.games }}</td>
+        <td class="column-center">{{ $element.goals }}</td>
+        <td class="column-center">{{ $element.assists }}</td>
+        <td class="column-center">{{ $element.points }}</td>
+      </tr>
+      {{ end }}
+    </tbody>
+  </table>
+  </div>
+  {{ end }}
+
+</section>
+{{ end }}
+

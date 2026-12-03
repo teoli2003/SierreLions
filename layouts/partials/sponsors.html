@@ -1,0 +1,13 @@
+{{- $types := .type | default (slice "or" "rouge") -}}
+{{- if not (reflect.IsSlice $types) -}}
+  {{- $types = slice $types -}}
+{{- end -}}
+<div class="partners">
+  {{- range hugo.Data.sponsors -}}
+    {{- if in $types .type -}}
+      <span class="partner-logo">
+        <img src="{{ .logo | relURL }}" alt="{{ .name }}">
+      </span>
+    {{- end -}}
+  {{- end -}}
+</div>

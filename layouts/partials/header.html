@@ -1,0 +1,25 @@
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="Accueil Sierre Lions">
+      <img src="{{ strings.TrimPrefix "/" site.Params.logo | relURL }}" alt="">
+    </a>
+
+    <nav class="nav" aria-label="Navigation principale">
+      <!--<a href="{{ site.Home.RelPermalink }}">Accueil</a>-->
+
+    {{ range hugo.Data.teams }}
+      {{ $team := . }}
+      {{ $page := site.GetPage (printf "/equipes/%s" .page) }}
+      {{ with $page }}
+        <a href="{{ .RelPermalink }}">{{ $team.title }}</a>
+      {{ end }}
+    {{ end }}
+
+      <a class="nav-cta" href="{{ (site.GetPage "rejoins-nous").RelPermalink }}">Rejoins-nous</a>
+      <a href="{{ (site.GetPage "stade").RelPermalink }}">Stade</a>
+      <a href="{{ (site.GetPage "gallery").RelPermalink }}">Galerie</a>
+      <a href="{{ (site.GetPage "sponsors").RelPermalink }}">Sponsors</a>
+    </nav>
+  </div>
+</header>

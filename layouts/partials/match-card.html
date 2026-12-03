@@ -1,0 +1,11 @@
+  <div class="match-card">
+      <div class="match-label">{{ if eq .type "cup" }}
+        Coupe suisse
+  {{ else if eq .type "championship" }}
+        Championnat
+  {{ else }}
+        Amical
+  {{ end }}  </div>
+    <div class="matchup"><div class="match-team">{{ .home }}</div><strong class="vs">VS</strong><div class="match-team">{{ .away }}</div></div>
+    <div class="match-info">{{ .date }} · {{ .venue }}</div>
+  </div>

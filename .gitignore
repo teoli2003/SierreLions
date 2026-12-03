@@ -1,0 +1,32 @@
+# ==========================================
+# Fichiers générés par Hugo
+# ==========================================
+/public/
+/resources/_gen/
+.hugo_build.lock
+
+# ==========================================
+# Dépendances (Node.js / PostCSS / Tailwind / Modules)
+# ==========================================
+node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# ==========================================
+# Environnements et fichiers temporaires
+# ==========================================
+.env
+.env.local
+*.log
+*.tmp
+*.bak
+
+# ==========================================
+# Systèmes d'exploitation & Éditeurs
+# ==========================================
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
