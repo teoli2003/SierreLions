@@ -98,7 +98,7 @@
 <!-- RESULTATS -->
   {{ with .Params.results }}
   <h2>Résultats</h2>
-  <div class="table-wrap">
+  <div id="Resultats" class="table-wrap">
     <table class="table-striped">
       <thead>
         <tr>
@@ -112,14 +112,14 @@
       <tbody>
         {{ range . }}
         <tr>
-          <td>{{ .date }}</td>
-          <td>{{ if eq .venueType "domicile" }}
+          <td data-label="Date">{{ .date }}</td>
+          <td data-label="Match">{{ if eq .venueType "domicile" }}
             {{ (strings.TrimSuffix " 1" $title) | upper}} - {{ (strings.TrimSuffix " 1" .opponent) }}
             {{ else }}
             {{ (strings.TrimSuffix " 1" .opponent) }} - {{ (strings.TrimSuffix " 1" $title) | upper}}
             {{ end }}
           </td>
-          <td>
+          <td data-label="Compétition">
             {{ if eq .type "championship" }}
               Championnat
             {{ else if eq .type "cup" }}
@@ -128,7 +128,7 @@
               Amical
             {{ end }}
           </td>
-          <td class="number-pair-cell">
+          <td data-label="Score" class="number-pair-cell">
             {{ $scoreParts := strings.Split (strings.TrimSpace .score) "—" }}
             <span class="number-pair">
               <span>{{ strings.TrimSpace (index $scoreParts 0) }}</span>

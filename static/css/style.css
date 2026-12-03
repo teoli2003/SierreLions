@@ -1036,3 +1036,199 @@ th {
   height: auto;
   display: block;
 }
+
+/* ==========================================
+   21. TABLEAU DES RÉSULTATS — FORMAT MOBILE
+   ========================================== */
+
+@media screen and (max-width: 1050px) {
+
+    #Resultats.table-wrap:has(> table.table-striped) {
+        border: none;
+        background: transparent;
+        box-shadow: none;
+        padding: 0;
+    }
+
+    /* Supprime le défilement horizontal */
+    #Resultats {
+        overflow-x: visible;
+    }
+
+    #Resultats table {
+        width: 100%;
+        min-width: 0;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+    /* Cache l'en-tête du tableau */
+    #Resultats thead {
+        display: none;
+    }
+
+    /* Chaque ligne devient une fiche */
+    #Resultats tbody {
+        display: block;
+    }
+
+    #Resultats tbody tr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        align-items: center;
+        gap: .5rem;
+        margin-bottom: 1rem;
+        padding: .8rem;
+        border: 1px solid var(--line);
+        border-left: 3px solid var(--red);
+        border-radius: 5px;
+        background: var(--panel);
+    }
+
+    /* Style commun des cellules */
+    #Resultats tbody td {
+        display: block;
+        min-width: 0;
+        padding: 0;
+        border: none;
+        text-align: initial;
+    }
+
+    /* 1. Date : première ligne, à gauche */
+    #Resultats tbody td:nth-child(1) {
+        grid-column: 1;
+        grid-row: 1;
+        color: var(--muted);
+        font-size: .85rem;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    /* 2. Match : deuxième ligne, centré */
+    #Resultats tbody td:nth-child(2) {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        text-align: center;
+        font-family: var(--font-display);
+        font-size: 1.3rem;
+        text-transform: uppercase;
+        color: var(--white);
+        padding: .35rem 0;
+    }
+
+    /* 3. Compétition : première ligne, à droite */
+    #Resultats tbody td:nth-child(3) {
+        grid-column: 3;
+        grid-row: 1;
+        text-align: right;
+        color: var(--yellow);
+        font-size: .75rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+    /* 4. Score : troisième ligne, centré */
+    #Resultats tbody td:nth-child(4) {
+        grid-column: 2;
+        grid-row: 3;
+        text-align: center;
+    }
+
+    #Resultats .number-pair {
+        font-size: 1.35rem;
+        font-weight: 900;
+        min-width: 0;
+        column-gap: .5em;
+    }
+
+    /* 5. Détails : troisième ligne, à droite */
+    #Resultats tbody td:nth-child(5) {
+        grid-column: 3;
+        grid-row: 3;
+        justify-self: end;
+        text-align: right;
+        font-size: .8rem;
+        font-weight: 800;
+    }
+
+    #Resultats tbody td:nth-child(5) a {
+        color: var(--yellow);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        white-space: nowrap;
+    }
+
+    #Resultats tbody td:nth-child(5):empty {
+        display: none;
+    }
+}
+
+/* ==========================================
+   22. CADRE DES TABLEAUX — STYLE FICHE
+   ========================================== */
+
+/* Tous les tableaux avec la classe table-striped */
+.table-wrap:has(> table.table-striped) {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--red);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+/* Le tableau occupe toute la largeur disponible */
+.table-wrap > table.table-striped {
+    width: 100%;
+    margin: 0;
+}
+
+@media screen and (min-width: 601px) {
+    #Resultats table tbody td:last-child a {
+        color: var(--muted);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+    #Resultats table tbody td:last-child a:hover,
+    #Resultats table tbody td:last-child a:focus-visible {
+        color: var(--white);
+    }
+}
+
+/* ==========================================
+   23. CLASSEMENT — RESPONSIVE
+   ========================================== */
+
+@media screen and (max-width: 600px) {
+
+    /* Masque la colonne Goal average (colonne 4) */
+    .table-striped thead th:nth-child(4),
+    .table-striped tbody td:nth-child(4) {
+        display: none;
+    }
+
+    /* Neutralise la largeur minimale imposée aux tableaux */
+    .table-striped {
+        min-width: 0;
+    }
+
+    /* Réduit légèrement les espacements */
+    .table-striped th,
+    .table-striped td {
+        padding: .65rem .4rem;
+        font-size: .85rem;
+    }
+
+    /* Équipe : conserve une largeur suffisante */
+    .table-striped th:nth-child(2),
+    .table-striped td:nth-child(2) {
+        text-align: left;
+    }
+
+    /* Colonnes numériques centrées */
+    .table-striped th.column-center,
+    .table-striped td.column-center {
+        text-align: center;
+    }
+}
