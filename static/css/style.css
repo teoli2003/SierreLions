@@ -984,3 +984,26 @@ th {
 .number-pair-heading {
     text-align: center;
 }
+
+/* ------------------------------------------
+   19. ALIGNEMENT DES LOGOS SOCIAL MEDIA DANS FOOTER
+   ------------------------------------------ */
+
+.social-footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.social-footer a {
+  display: inline-flex;
+  align-items: center;
+}
+
+.social-footer img {
+  width: 30px;
+  max-width: 30px;
+  max-height: 30px;
+  height: auto;
+  display: block;
+} 
