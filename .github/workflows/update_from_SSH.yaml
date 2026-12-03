@@ -50,7 +50,10 @@ jobs:
           # TARGET_API_KEY: ${{ secrets.TARGET_API_KEY }}
         run: |
           chmod +x scripts/update_db.sh
-          ./scripts/update_db.sh
+          (
+            cd scripts
+            ./update_db.sh
+          )
 
       - name: Commit and push markdown changes in content/equipes/
         run: |
