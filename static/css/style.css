@@ -1,4 +1,3 @@
-
 /* ==========================================
    SIERRE LIONS — FEUILLE CSS
    ========================================== */
@@ -17,6 +16,7 @@
     --yellow: #ffc400;
     --white: #f7f5f0;
     --muted: #b8b6b3;
+    --link-muted: #9a9895;
     --line: rgba(255, 196, 0, .35);
     --max: 1200px;
     --font-display: Impact, "Arial Narrow", sans-serif;
@@ -54,6 +54,34 @@ img {
 a {
     color: inherit;
     text-decoration: none;
+}
+
+/* Liens textuels généraux (hors boutons, cartes, header et icônes sociales) */
+p a:not(.btn),
+li a:not(.btn),
+.text-link,
+.content a:not(.btn),
+.club-news__content a:not(.btn),
+.site-footer a:not(.btn):not(.social-footer a) {
+    color: var(--link-muted);
+    transition: color .2s, text-decoration-color .2s;
+}
+
+p a:not(.btn):hover,
+p a:not(.btn):focus-visible,
+li a:not(.btn):hover,
+li a:not(.btn):focus-visible,
+.text-link:hover,
+.text-link:focus-visible,
+.content a:not(.btn):hover,
+.content a:not(.btn):focus-visible,
+.club-news__content a:not(.btn):hover,
+.club-news__content a:not(.btn):focus-visible,
+.site-footer a:not(.btn):not(.social-footer a):hover,
+.site-footer a:not(.btn):not(.social-footer a):focus-visible {
+    color: var(--muted);
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 .container {
@@ -321,7 +349,6 @@ a {
 .text-link {
     display: inline-block;
     margin-top: 1rem;
-    color: var(--yellow);
     font-weight: 800;
 }
 
@@ -517,9 +544,8 @@ a {
     text-transform: uppercase;
 }
 
-.content a {
-    color: var(--yellow);
-    text-decoration: underline;
+.content a:not(.btn) {
+    text-decoration: none;
 }
 
 .content li {
@@ -772,9 +798,8 @@ th {
     margin: .3rem 0;
 }
 
-.club-news__content a {
-    color: var(--yellow);
-    text-decoration: underline;
+.club-news__content a:not(.btn) {
+    text-decoration: none;
 }
 
 .club-news__content strong {
@@ -986,7 +1011,7 @@ th {
 }
 
 /* ------------------------------------------
-   19. ALIGNEMENT DES LOGOS SOCIAL MEDIA DANS FOOTER
+   20. ALIGNEMENT DES LOGOS SOCIAL MEDIA DANS FOOTER
    ------------------------------------------ */
 
 .social-footer {
@@ -1006,4 +1031,4 @@ th {
   max-height: 30px;
   height: auto;
   display: block;
-} 
+}
