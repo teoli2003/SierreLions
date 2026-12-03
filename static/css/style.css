@@ -834,6 +834,10 @@ th {
         grid-template-columns: 1fr;
     }
 
+    .hero-art {
+        display: none;
+    }
+
     .hero-logo {
         min-height: 220px;
     }
