@@ -10,6 +10,7 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  actions: write
 
 concurrency:
   group: pages
@@ -58,14 +59,24 @@ jobs:
           )
 
       - name: Commit and push markdown changes in content/equipes/
+        id: commit
         run: |
           git add -- "content/equipes/*.md" || true
 
           if git diff --staged --quiet; then
             echo "No modification detected in content/equipes/*.md. No commit."
+            echo "committed=false" >> "$GITHUB_OUTPUT"
           else
             git config --local user.name "github-actions[bot]"
             git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git commit -m "chore(equipes): Update teams, fixtures, league data from SSH site"
             git push origin main
+            echo "committed=true" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Trigger Hugo build workflow if committed
+        if: steps.commit.outputs.committed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run "Build and deploy" --ref main
