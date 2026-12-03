@@ -1,0 +1,67 @@
+name: Update league, fixtures, and team data from SSH site
+
+on:
+  schedule:
+    # Exécution quotidienne à 02:00 UTC (03:00 en hiver / 04:00 en été en heure locale suisse)
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  update-and-build:
+    runs-on: ubuntu-latest
+    env:
+      TZ: Europe/Zurich
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install Python dependencies
+        run: |
+          if [ -f requirements.txt ]; then
+            pip install -r requirements.txt
+          fi
+
+      - name: Run update_db.sh script
+        env:
+          PYTHONUNBUFFERED: "1"
+          # Ajoutez ici vos variables d'environnement ou secrets si nécessaire :
+          # TARGET_API_KEY: ${{ secrets.TARGET_API_KEY }}
+        run: |
+          chmod +x scripts/update_db.sh
+          ./scripts/update_db.sh
+
+      - name: Commit and push markdown changes in content/equipes/
+        run: |
+          git add -- "content/equipes/**/*.md"
+
+          if git diff --staged --quiet; then
+            echo "No modification detected in content/equipes/*.md. No commit."
+          else
+            git config --local user.name "github-actions[bot]"
+            git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "chore(equipes): Update teams, fixtures, league data from SSH site"
+            git push origin main
+          fi
