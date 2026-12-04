@@ -39,7 +39,9 @@ Structure HTML exploitée (vérifiée sur des pages réelles : league=292 et lea
 -------------------------------------------------------------------------------
 URL : https://www.swiss-streethockey.ch/fr/game-center/prochains-matchs/?league=N
 
-Chaque match est un lien <a class="resultbox-small-link" href="...?spielnr=NNNN"> :
+Chaque match est un lien <a class="resultbox-small-link" href="...?spielnr=NNNN"> ; le numéro
+de match « spielnr » de cette URL est écrit dans le champ « gameNr » de chaque entrée (c'est le
+même numéro que celui du résultat du match, une fois joué) :
 
     .resultbox-small__item--date          "04.12.2026 20:00"
     .resultbox-small__item--league        "National League" / "Coupe Suisse"
@@ -210,11 +212,15 @@ def parse_page(html):
 
         # Libellé de ligue (« National League », « Coupe Suisse », ...) : sert à typer le match.
         league_el = a.select_one(".resultbox-small__item--league")
-        # Numéro de match unique du site (?spielnr=...) : clé de dédoublonnage.
+        # Numéro de match unique du site (?spielnr=...) : clé de dédoublonnage ET champ « gameNr ».
         spielnr = parse_qs(urlparse(a.get("href", "")).query).get("spielnr", [None])[0]
+        if not spielnr:
+            print(f"Numéro de match (spielnr) introuvable : {home} - {away} le {dt:%d.%m.%Y} "
+                  f"(champ gameNr vide).", file=sys.stderr)
 
         games.append({
             "id": spielnr or (dt, home, away),   # repli si l'URL n'a pas de spielnr
+            "gameNr": spielnr or "",             # numéro de match du site (chaîne ; vide si absent)
             "dt": dt,
             "has_time": has_time,
             "home": home,
@@ -341,7 +347,7 @@ def row_lines(r):
     """
     q = lambda s: json.dumps(s, ensure_ascii=False)
     out = [f"  - date: {q(r['date'])}"]
-    for k in ("opponent", "venue", "type"):
+    for k in ("opponent", "venue", "type", "gameNr"):
         out.append(f"    {k}: {q(r[k])}")
     return out
 
@@ -384,8 +390,8 @@ REST_OK = re.compile(r"\s*(?:\[\s*\]|null|~)?\s*(?P<comment>#.*)?")
 # Début d'une entrée de liste (« - ») et ligne de départ valide : « - clé: ... » ou « - » seul.
 ITEM_START = re.compile(r"^(?P<indent>[ \t]*)-(?:[ \t]+|$)")
 ITEM_MAPPING = re.compile(r"^[ \t]*-(?:[ \t]*$|[ \t]+[A-Za-z_][\w-]*[ \t]*:)")
-# Les trois champs lus dans les anciennes entrées (le reste de l'entrée est recopié tel quel).
-FIELD_RE = re.compile(r"^[ \t]*(?:-[ \t]+)?(?P<k>date|type|opponent)[ \t]*:[ \t]*(?P<v>.*)$")
+# Les quatre champs lus dans les anciennes entrées (le reste de l'entrée est recopié tel quel).
+FIELD_RE = re.compile(r"^[ \t]*(?:-[ \t]+)?(?P<k>date|type|opponent|gameNr)[ \t]*:[ \t]*(?P<v>.*)$")
 # Formats de date acceptés dans les anciennes entrées (le script écrit les deux premiers).
 DATE_FORMATS = ("%d.%m.%Y %H:%M", "%d.%m.%Y", "%Y-%m-%d %H:%M", "%Y-%m-%d")
 
@@ -568,8 +574,9 @@ def apply_update(plan, rows):
     """
     Écrit dans le fichier l'entrée « fixtures » : nouvelles entrées (rows) + anciennes entrées
     conservées, le tout en ordre chronologique. Une ancienne entrée conservée est écartée si une
-    nouvelle entrée a exactement la même date, le même adversaire et le même type (doublon, par
-    exemple un « playoff » écrit lors d'une exécution précédente).
+    nouvelle entrée a le même numéro de match (gameNr) ou, à défaut, exactement la même date, le
+    même adversaire et le même type (doublon, par exemple un « playoff » écrit lors d'une
+    exécution précédente).
     """
     eol, lines, close = plan["eol"], plan["lines"], plan["close"]
 
@@ -581,12 +588,16 @@ def apply_update(plan, rows):
         order += 1
 
     new_keys = {(r["dt"], norm(r["opponent"]), norm(r["type"])) for r in rows}
+    new_nrs = {r["gameNr"] for r in rows if r["gameNr"]}   # numéros de match des nouvelles entrées
     kept_n = 0
     for it in plan["kept"]:
         f = it["fields"]
         dt = parse_date_value(f.get("date", ""))
-        if dt is not None and (dt, norm(f.get("opponent", "")), norm(f.get("type", ""))) in new_keys:
-            continue                                   # doublon d'une nouvelle entrée : on garde la nouvelle
+        # Doublon d'une nouvelle entrée : même numéro de match (critère le plus sûr, si l'ancienne
+        # entrée en a un), sinon même date + même adversaire + même type. On garde la nouvelle.
+        if (f.get("gameNr") and f["gameNr"] in new_nrs) or \
+           (dt is not None and (dt, norm(f.get("opponent", "")), norm(f.get("type", ""))) in new_keys):
+            continue
         if dt is None:
             print(f"Entrée conservée à date illisible ({f.get('date', '?')!r}) : placée en fin de "
                   f"liste.", file=sys.stderr)
@@ -668,6 +679,7 @@ def build_rows(leagues, team, partial, max_pages, delay, fetch=None):
             "opponent": opponent,
             "venue": g["venue"],
             "type": match_type(g["league"]),
+            "gameNr": g["gameNr"],                            # numéro de match du site
         })
 
     # Plus proche d'abord (date + heure) — ordre naturel pour des matchs à venir.
