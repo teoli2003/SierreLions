@@ -16,3 +16,17 @@ disableKinds = ["section", "taxonomy", "term"]
 
 [markup.goldmark.renderer]
   unsafe = true
+
+[mediaTypes."text/calendar"]
+  suffixes = ["ics"]
+
+[outputFormats.ICS]
+  mediaType = "text/calendar"
+  baseName = "calendrier"
+  isPlainText = true
+  notAlternative = true
+  permalinkable = true
+
+[outputs]
+  home = ["HTML", "ICS"]
+  

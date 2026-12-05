@@ -56,12 +56,14 @@
 
   {{ end }}
 
-  
-
   <!-- CALENDRIER -->
-  
   {{ with .Params.fixtures }}      
   <h2>Calendrier</h2>
+    {{ with $.OutputFormats.Get "ICS" }}
+      <a href="{{ .RelPermalink }}">
+        S'abonner au calendrier
+      </a>
+    {{ end }}
   <div class="table-wrap">
     <table class="table-striped">
       <thead>

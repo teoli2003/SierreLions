@@ -1,0 +1,7 @@
+
+{{- $s := printf "%v" . -}}
+{{- $s = replace $s "\\" "\\\\" -}}
+{{- $s = replace $s "," "\\," -}}
+{{- $s = replace $s ";" "\\;" -}}
+{{- $s = replaceRE `[\r\n]+` "\\n" $s -}}
+{{- return $s -}}

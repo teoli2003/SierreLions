@@ -1,0 +1,9 @@
+
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Club//Calendrier des matchs//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:{{ .Params.name | default .Title }}
+{{ partial "ics/events.ics" . }}
+END:VCALENDAR

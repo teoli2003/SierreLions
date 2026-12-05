@@ -1,0 +1,38 @@
+
+{{- $page := . -}}
+{{- $team := $page.Params.name | default $page.Title -}}
+
+{{/* Matchs futurs */}}
+{{- range $fixture := $page.Params.fixtures -}}
+  {{- $iso := replaceRE `^([0-9]{2})\.([0-9]{2})\.([0-9]{4}) ([0-9]{2}:[0-9]{2})$` `${3}-${2}-${1}T${4}:00` $fixture.date -}}
+  {{- $date := time.AsTime $iso "Europe/Zurich" -}}
+  {{- $uid := printf "%s-%s-%s" $team $fixture.date $fixture.opponent | urlize -}}
+
+BEGIN:VEVENT
+UID:{{ $uid }}@club
+DTSTAMP:{{ now | time.Format "20060102T150405Z" }}
+DTSTART:{{ time.Format "20060102T150405Z" ($date.UTC) }}
+SUMMARY:{{ partial "ics/escape" (printf "%s - %s" $team $fixture.opponent) }}
+LOCATION:{{ partial "ics/escape" $fixture.venue }}
+DESCRIPTION:{{ partial "ics/escape" (printf "Match %s | %s" $fixture.type $fixture.venue) }}
+STATUS:CONFIRMED
+END:VEVENT
+{{- end -}}
+
+{{/* Matchs passés avec résultats */}}
+{{- range $result := $page.Params.results -}}
+  {{- $iso := replaceRE `^([0-9]{2})\.([0-9]{2})\.([0-9]{4})$` `${3}-${2}-${1}` $result.date -}}
+  {{- $date := time.AsTime $iso "Europe/Zurich" -}}
+  {{- $end := $date.AddDate 0 0 1 -}}
+  {{- $uid := printf "%s-%s" $team $result.gameNr | urlize -}}
+
+BEGIN:VEVENT
+UID:{{ $uid }}@club
+DTSTAMP:{{ now | time.Format "20060102T150405Z" }}
+DTSTART;VALUE=DATE:{{ time.Format "20060102" $date }}
+DTEND;VALUE=DATE:{{ time.Format "20060102" $end }}
+SUMMARY:{{ partial "ics/escape" (printf "%s - %s (%s)" $team $result.opponent $result.score) }}
+DESCRIPTION:{{ partial "ics/escape" (printf "%s | %s | %s" $result.result $result.type $result.venueType) }}
+STATUS:CONFIRMED
+END:VEVENT
+{{- end -}}
