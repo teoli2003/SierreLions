@@ -1,9 +1,8 @@
-
 {{- $crlf := "\r\n" -}}
 {{- $now := now.UTC -}}
 {{- $stamp := time.Format "20060102T150405Z" $now -}}
 
-{{- printf "BEGIN:VCALENDAR%sVERSION:2.0%sPRODID:-//Sierre Lions//Calendrier Club//FR%sCALSCALE:GREGORIAN%sMETHOD:PUBLISH%sX-WR-CALNAME:Sierre Lions - Toutes les équipes%sX-WR-TIMEZONE:Europe/Zurich%s" $crlf $crlf $crlf $crlf $crlf $crlf $crlf -}}
+{{- printf "BEGIN:VCALENDAR%sVERSION:2.0%sPRODID:-//Sierre Lions//Calendrier Club//FR%sCALSCALE:GREGORIAN%sMETHOD:PUBLISH%sREFRESH-INTERVAL;VALUE=DURATION:PT1H%sX-WR-CALNAME:Sierre Lions - Toutes les équipes%sX-WR-TIMEZONE:Europe/Zurich%s" $crlf $crlf $crlf $crlf $crlf $crlf $crlf $crlf -}}
 
 {{- range where site.RegularPages "Section" "equipes" -}}
   {{- $page := . -}}
