@@ -1,0 +1,90 @@
+{{- $raw := .url | default "" | strings.TrimSpace -}}
+{{- if $raw -}}
+  {{- $https := $raw -}}
+  {{- if not (strings.HasPrefix $raw "http://") -}}
+    {{- if not (strings.HasPrefix $raw "https://") -}}
+      {{- if not (strings.HasPrefix $raw "webcal://") -}}
+        {{- $base := site.BaseURL | default site.Home.Permalink | strings.TrimSuffix "/" -}}
+        {{- $path := strings.TrimPrefix "/" $raw -}}
+        {{- $https = printf "%s/%s" $base $path -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- $https = replaceRE `^webcal://` "https://" $https -}}
+  {{- $webcal := replaceRE `^https?://` "webcal://" $https -}}
+  {{- $encWebcal := $webcal | urlquery -}}
+  {{- $encHttps := $https | urlquery -}}
+  {{- $uid := printf "ics-%s" (md5 $https) -}}
+
+  <div class="ics-box" id="{{ $uid }}">
+    <details
+      class="ics-dropdown"
+      ontoggle="const b = this.nextElementSibling; if (b) b.classList.toggle('is-open', this.open);"
+    >
+      <summary class="ics-trigger">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="2" />
+          <line x1="16" y1="2" x2="16" y2="6" />
+          <line x1="8" y1="2" x2="8" y2="6" />
+          <line x1="3" y1="10" x2="21" y2="10" />
+        </svg>
+        <span>S'abonner au calendrier</span>
+      </summary>
+
+      <div class="ics-panel">
+        <button
+          type="button"
+          class="ics-close"
+          aria-label="Fermer la fenêtre d'abonnement"
+          onclick="this.closest('details').open = false"
+        >
+          &times;
+        </button>
+
+        <p class="ics-note">
+          Les ajouts et modifications sont synchronisés automatiquement dans votre agenda.
+        </p>
+
+        <ul class="ics-links">
+          <li>
+            <a href="{{ $webcal }}">
+              <span>Apple / Calendrier natif</span>
+              <span class="ics-tag">webcal</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://calendar.google.com/calendar/r?cid={{ $encWebcal }}" target="_blank" rel="noopener noreferrer">
+              <span>Google Agenda</span>
+              <span class="ics-tag">Web</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://outlook.live.com/calendar/0/addfromweb?url={{ $encHttps }}" target="_blank" rel="noopener noreferrer">
+              <span>Outlook (Web / 365)</span>
+              <span class="ics-tag">Web</span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="ics-raw">
+          <label for="url-{{ $uid }}">Lien direct (.ics) à copier :</label>
+          <input id="url-{{ $uid }}" type="text" readonly value="{{ $https }}" onclick="this.select()" />
+        </div>
+
+        <details class="ics-help">
+          <summary>Besoin d'aide (Android, Thunderbird...) ?</summary>
+          <p>
+            Sélectionnez et copiez le lien ci-dessus, puis ajoutez-le via l'option <em>« À partir d'une URL »</em> ou <em>« Nouveau calendrier par abonnement »</em> de votre agenda. Sur Android, l'ajout initial se fait depuis Google Agenda sur ordinateur.
+          </p>
+        </details>
+      </div>
+    </details>
+
+    <div
+      class="ics-backdrop"
+      aria-hidden="true"
+      onclick="const d = this.previousElementSibling; if (d && d.tagName === 'DETAILS') d.open = false;"
+    ></div>
+  </div>
+{{- end -}}
