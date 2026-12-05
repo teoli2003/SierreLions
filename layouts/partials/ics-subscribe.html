@@ -5,7 +5,11 @@
     {{- if not (strings.HasPrefix $raw "https://") -}}
       {{- if not (strings.HasPrefix $raw "webcal://") -}}
         {{- $base := site.BaseURL | default site.Home.Permalink | strings.TrimSuffix "/" -}}
+        {{- $basePath := (urls.Parse $base).Path | strings.TrimSuffix "/" -}}
         {{- $path := strings.TrimPrefix "/" $raw -}}
+        {{- if and $basePath (strings.HasPrefix $raw (printf "%s/" $basePath)) -}}
+          {{- $path = strings.TrimPrefix (printf "%s/" (strings.TrimPrefix "/" $basePath)) $path -}}
+        {{- end -}}
         {{- $https = printf "%s/%s" $base $path -}}
       {{- end -}}
     {{- end -}}
