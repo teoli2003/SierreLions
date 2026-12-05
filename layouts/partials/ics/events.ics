@@ -14,13 +14,13 @@ DTSTAMP:{{ now | time.Format "20060102T150405Z" }}
 DTSTART:{{ time.Format "20060102T150405Z" ($date.UTC) }}
 SUMMARY:{{ partial "ics/escape" (printf "%s - %s" $team (strings.TrimSuffix " 1" $fixture.opponent)) }}
 LOCATION:{{ partial "ics/escape" $fixture.venue }}
-DESCRIPTION:{{ partial "ics/escape" (printf "Match %s | %s" {{ if eq $fixture.type "cup" }}
-        Coupe suisse
-  {{ else if eq $fixture..type "championship" }}
-        Championnat
-  {{ else }}
-        Amical
-  {{ end }} $fixture.type $fixture.venue) }}
+{{- $typeLabel := "Amical" -}}
+{{- if eq $fixture.type "cup" -}}
+  {{- $typeLabel = "Coupe suisse" -}}
+{{- else if eq $fixture.type "championship" -}}
+  {{- $typeLabel = "Championnat" -}}
+{{- end -}}
+DESCRIPTION:{{ partial "ics/escape" (printf "Match %s | %s" $typeLabel $fixture.venue) }}
 STATUS:CONFIRMED
 END:VEVENT
 {{- end -}}
