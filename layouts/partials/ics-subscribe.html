@@ -52,19 +52,19 @@
 
         <ul class="ics-links">
           <li>
-            <a href="{{ $webcal }}">
+            <a href="{{ $webcal | safeURL }}">
               <span>Apple / Calendrier natif</span>
               <span class="ics-tag">webcal</span>
             </a>
           </li>
           <li>
-            <a href="https://calendar.google.com/calendar/r?cid={{ $encWebcal }}" target="_blank" rel="noopener noreferrer">
+            <a href="{{ printf "https://calendar.google.com/calendar/r?cid=%s" $encWebcal | safeURL }}" target="_blank" rel="noopener noreferrer">
               <span>Google Agenda</span>
               <span class="ics-tag">Web</span>
             </a>
           </li>
           <li>
-            <a href="https://outlook.live.com/calendar/0/addfromweb?url={{ $encHttps }}" target="_blank" rel="noopener noreferrer">
+            <a href="{{ printf "https://outlook.live.com/calendar/0/addfromweb?url=%s" $encHttps | safeURL }}" target="_blank" rel="noopener noreferrer">
               <span>Outlook (Web / 365)</span>
               <span class="ics-tag">Web</span>
             </a>
