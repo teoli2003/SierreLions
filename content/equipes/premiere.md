@@ -5,6 +5,9 @@ layout: "team"
 teamName: "Sierre Lions"
 newsId: "premier"
 heroImage: "/images/sierre-lions-logo.svg"
+outputs:
+  - HTML
+  - ICS
 championship: "National League"
 topScorers:
   - name: "Mario Paulik"

@@ -4,6 +4,9 @@ description: "L'équipe féminine des Sierre Lions et des autres clubs valaisans
 layout: "team"
 teamName: "SHC Valais Femmes"
 newsId: "feminines"
+outputs:
+  - HTML
+  - ICS
 heroImage: "/images/shc-valais-feminin.png"
 fixtures:
   - date: "06.12.2026 14:00"

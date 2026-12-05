@@ -5,6 +5,9 @@ layout: "team"
 teamName: "Sierre Lions 2"
 newsId: "equipe2"
 heroImage: "/images/sierre-lions-2-logo.png"
+outputs:
+  - HTML
+  - ICS
 fixtures:
   - date: "31.01.2027 14:10"
     opponent: "SHC Seetal Admirals 1"
