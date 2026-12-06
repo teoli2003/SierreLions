@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sierrelions.ch/schemas/sponsors.schema.json",
+  "title": "Sponsors",
+  "description": "Liste des partenaires et sponsors du club.",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "$ref": "#/$defs/Sponsor"
+  },
+  "$defs": {
+    "Sponsor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "type",
+        "logo"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Nom du partenaire ou sponsor."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["or", "rouge"],
+          "description": "Catégorie de partenariat ('or' ou 'rouge')."
+        },
+        "logo": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^/?(images/sponsors/|https?://).+\\.(svg|png|jpe?g|webp|avif)$",
+          "description": "Chemin relatif ou URL du logo du sponsor."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "yaml.schemas": {
+    "./schemas/news.schema.json": "/data/news.yaml",
+    "./schemas/sponsors.schema.json": "/data/sponsors.yaml",
+    "./schemas/teams.schema.json": "/data/teams.yaml"
+  }
+}
