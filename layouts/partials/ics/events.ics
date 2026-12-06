@@ -1,5 +1,5 @@
 {{- $page := . -}}
-{{- $team := $page.Params.name | default $page.Title -}}
+{{- $team := strings.TrimSuffix " 1" ($page.Params.name | default $page.Title) -}}
 {{- $now := now -}}
 
 {{/* Matchs futurs */}}
@@ -7,7 +7,8 @@
   {{- $rawDate := strings.TrimSpace (printf "%v" ($fixture.date | default "")) -}}
   {{- if $rawDate -}}
     {{- $hasTime := not (eq (len (replaceRE `^([0-9]{1,2})\.([0-9]{1,2})\.([0-9]{4}) ([0-9]{1,2}:[0-9]{2})$` "MATCH" $rawDate)) (len $rawDate)) -}}
-    {{- $uid := printf "%s-%s-%s" $team $fixture.date $fixture.opponent | urlize -}}
+    {{- $opponent := strings.TrimSuffix " 1" ($fixture.opponent | default "") -}}
+    {{- $uid := printf "%s-%s-%s" $team $fixture.date $opponent | urlize -}}
 
     {{- if $hasTime -}}
       {{- $parts := split $rawDate " " -}}
@@ -28,7 +29,7 @@ UID:{{ $uid }}@club
 DTSTAMP:{{ now | time.Format "20060102T150405Z" }}
 DTSTART:{{ time.Format "20060102T150405Z" ($date.UTC) }}
 DTEND:{{ time.Format "20060102T150405Z" ($endDate.UTC) }}
-SUMMARY:{{ partial "ics/escape" (printf "%s - %s" $team (strings.TrimSuffix " 1" $fixture.opponent)) }}
+SUMMARY:{{ partial "ics/escape" (printf "%s - %s" $team $opponent) }}
 LOCATION:{{ partial "ics/escape" $fixture.venue }}
 {{- $typeLabel := "Amical" -}}
 {{- if eq $fixture.type "cup" -}}
@@ -57,7 +58,7 @@ UID:{{ $uid }}@club
 DTSTAMP:{{ now | time.Format "20060102T150405Z" }}
 DTSTART;VALUE=DATE:{{ time.Format "20060102" $date }}
 DTEND;VALUE=DATE:{{ time.Format "20060102" $endDate }}
-SUMMARY:{{ partial "ics/escape" (printf "%s - %s" $team (strings.TrimSuffix " 1" $fixture.opponent)) }}
+SUMMARY:{{ partial "ics/escape" (printf "%s - %s" $team $opponent) }}
 LOCATION:{{ partial "ics/escape" $fixture.venue }}
 {{- $typeLabel := "Amical" -}}
 {{- if eq $fixture.type "cup" -}}
@@ -79,6 +80,7 @@ END:VEVENT
   {{- $iso := replaceRE `^([0-9]{2})\.([0-9]{2})\.([0-9]{4})$` `${3}-${2}-${1}` $result.date -}}
   {{- $date := time.AsTime $iso "Europe/Zurich" -}}
   {{- $end := $date.AddDate 0 0 1 -}}
+  {{- $opponent := strings.TrimSuffix " 1" ($result.opponent | default "") -}}
   {{- $uid := printf "%s-%s" $team $result.gameNr | urlize -}}
 
 BEGIN:VEVENT
@@ -86,7 +88,7 @@ UID:{{ $uid }}@club
 DTSTAMP:{{ now | time.Format "20060102T150405Z" }}
 DTSTART;VALUE=DATE:{{ time.Format "20060102" $date }}
 DTEND;VALUE=DATE:{{ time.Format "20060102" $end }}
-SUMMARY:{{ partial "ics/escape" (printf "%s - %s (%s)" $team (strings.TrimSuffix " 1" $result.opponent) $result.score) }}
+SUMMARY:{{ partial "ics/escape" (printf "%s - %s (%s)" $team $opponent $result.score) }}
 DESCRIPTION:{{ partial "ics/escape" (printf "%s | %s | %s" $result.result $result.type $result.venueType) }}
 STATUS:CONFIRMED
 END:VEVENT
