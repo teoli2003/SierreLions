@@ -11,9 +11,14 @@
   {{- $rawOpponent := .opponent | default "Adversaire à définir" -}}
   {{- $opponent := strings.TrimSuffix " 1" $rawOpponent -}}
   {{- $venue := .venue | default "Lieu à confirmer" -}}
-  {{- $kind := .type | default "Match" -}}
+  {{- $kind := "Amical" -}}
+  {{- if eq .type "championship" -}}
+    {{- $kind = "Championnat" -}}
+  {{- else if eq .type "cup" -}}
+    {{- $kind = "Coupe" -}}
+  {{- end -}}
   {{- $summary := printf "%s – %s" $team $opponent -}}
-  {{- $description := printf "%s | %s | %s" $kind $team $opponent -}}
+  {{- $description := $kind -}}
 
   {{- $summary = replace $summary "\\" "\\\\" -}}
   {{- $summary = replace $summary "," "\\," -}}
@@ -71,11 +76,15 @@
   {{- $rawOpponent := .opponent | default "Adversaire à définir" -}}
   {{- $opponent := strings.TrimSuffix " 1" $rawOpponent -}}
   {{- $venue := .venueType | default "Lieu non précisé" -}}
-  {{- $kind := .type | default "Match" -}}
+  {{- $kind := "Amical" -}}
+  {{- if eq .type "championship" -}}
+    {{- $kind = "Championnat" -}}
+  {{- else if eq .type "cup" -}}
+    {{- $kind = "Coupe" -}}
+  {{- end -}}
   {{- $score := .score | default "Score non renseigné" -}}
-  {{- $result := .result | default "" -}}
   {{- $summary := printf "%s – %s (%s)" $team $opponent $score -}}
-  {{- $description := printf "%s | %s | %s | %s" $kind $venue $score $result -}}
+  {{- $description := $kind -}}
 
   {{- $summary = replace $summary "\\" "\\\\" -}}
   {{- $summary = replace $summary "," "\\," -}}
