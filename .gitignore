@@ -27,6 +27,5 @@ pnpm-lock.yaml
 # ==========================================
 .DS_Store
 Thumbs.db
-.vscode/
 .idea/
 *.swp
