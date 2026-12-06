@@ -2,9 +2,6 @@
 title: "Sierre Lions 2"
 description: "Notre deuxième équipe."
 layout: "team"
-teamName: "Sierre Lions 2"
-newsId: "equipe2"
-heroImage: "/images/sierre-lions-2-logo.png"
 outputs:
   - HTML
   - ICS
@@ -100,7 +97,6 @@ standings:
     games: "10"
     goalAvg: "24-91"
     points: "3"
-championship: "Classic League Team Ouest"
 results:
   - date: "28.11.2026"
     opponent: "SHC Fribourg Dragons"

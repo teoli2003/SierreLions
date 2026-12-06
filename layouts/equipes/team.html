@@ -1,4 +1,14 @@
 {{ define "main" }}
+{{ $teamData := dict }}
+{{ with .File }}
+  {{ $slug := .ContentBaseName }}
+  {{ range where hugo.Data.teams "page" $slug }}
+    {{ $teamData = . }}
+  {{ end }}
+{{ end }}
+{{ $heroImage := $teamData.heroImage | default .Params.heroImage }}
+{{ $newsId := $teamData.newsId | default .Params.newsId }}
+
 <section class="page-banner">
   <div class="container">
     <p class="eyebrow">Nos équipes</p>
@@ -12,7 +22,7 @@
 
         {{ .Content }}
       </div>
-      {{ with .Params.heroImage }}
+      {{ with $heroImage }}
         <div class="team-hero__image">
           <img src="{{ strings.TrimPrefix "/" . | relURL }}" alt="Logo de {{ $.Title }}">
         </div>
@@ -21,7 +31,7 @@
   </div>
 </section>
 <!-- News -->
-{{ partial "news.html" (dict "date" now "page" .Params.newsId) }}
+{{ partial "news.html" (dict "date" now "page" $newsId) }}
 
 <section class="section container">
 

@@ -2,12 +2,9 @@
 title: "SHC Valais Femmes"
 description: "L'équipe féminine des Sierre Lions et des autres clubs valaisans."
 layout: "team"
-teamName: "SHC Valais Femmes"
-newsId: "feminines"
 outputs:
   - HTML
   - ICS
-heroImage: "/images/shc-valais-feminin.png"
 fixtures:
   - date: "06.12.2026 14:00"
     opponent: "SHC Grenchen-Limpachtal Damen"
@@ -70,7 +67,6 @@ standings:
     games: "8"
     goalAvg: "13-52"
     points: "3"
-championship: "Championnat suisse"
 results:
   - date: "28.11.2026"
     opponent: "SHC La Chaux-de-Fonds Damen"

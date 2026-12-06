@@ -2,13 +2,9 @@
 title: "Sierre Lions 1"
 description: "La première équipe des Sierre Lions."
 layout: "team"
-teamName: "Sierre Lions"
-newsId: "premier"
-heroImage: "/images/sierre-lions-logo.svg"
 outputs:
   - HTML
   - ICS
-championship: "National League"
 topScorers:
   - name: "Mario Paulik"
     games: "13"

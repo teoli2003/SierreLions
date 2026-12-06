@@ -2,8 +2,6 @@
 title: "Vétérans"
 description: "Nos anciens savent encore se dépasser."
 layout: "team"
-teamName: "Sierre Lions Veterans"
-newsId: "veterans"
 outputs:
   - HTML
   - ICS
