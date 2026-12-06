@@ -35,7 +35,7 @@ jobs:
         run: pip install pyyaml jsonschema
 
       - name: Validate YAML files
-        run: python scripts/validate.py
+        run: python scripts/validator/validate.py
 
   build:
     needs: validate-yaml
@@ -83,4 +83,3 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-        
