@@ -14,26 +14,59 @@
       </div>
       {{ with .Params.heroImage }}
         <div class="team-hero__image">
-        <img src="{{ strings.TrimPrefix "/" . | relURL }}" alt="Logo de {{ $.Title }}">
-      </div>
-    {{ end }}
+          <img src="{{ strings.TrimPrefix "/" . | relURL }}" alt="Logo de {{ $.Title }}">
+        </div>
+      {{ end }}
     </div>
-
-  
-</div>
+  </div>
 </section>
 <!-- News -->
 {{ partial "news.html" (dict "date" now "page" .Params.newsId) }}
 
 <section class="section container">
 
-  <!-- PROCHAIN MATCH -->
-  
-
   {{ $title := .Title }}
-  {{ with index .Params.fixtures 0 }}
+  {{ $now := now }}
+  {{ $upcoming := slice }}
+
+  {{/* Parcours unique des fixtures : conversion en date ISO + filtrage matchs passés + préparation tri */}}
+  {{ range .Params.fixtures }}
+    {{ if .date }}
+      {{ $raw := strings.TrimSpace (printf "%v" .date) }}
+      {{ $parts := split $raw " " }}
+      {{ $dParts := split (index $parts 0) "." }}
+      {{ if eq (len $dParts) 3 }}
+        {{ $day := printf "%02d" (int (strings.TrimPrefix "0" (strings.TrimSpace (index $dParts 0)))) }}
+        {{ $month := printf "%02d" (int (strings.TrimPrefix "0" (strings.TrimSpace (index $dParts 1)))) }}
+        {{ $year := strings.TrimSpace (index $dParts 2) }}
+        {{ $hm := "00:00" }}
+        {{ if ge (len $parts) 2 }}
+          {{ $hm = strings.TrimSpace (index $parts 1) }}
+        {{ end }}
+        {{ $iso := printf "%s-%s-%sT%s:00+01:00" $year $month $day $hm }}
+        {{ $matchDate := time.AsTime $iso }}
+
+        {{ if ge $matchDate.Unix $now.Unix }}
+          {{ $entry := dict
+            "sortKey" (printf "%020d" $matchDate.Unix)
+            "date" .date
+            "opponent" .opponent
+            "venue" .venue
+            "type" .type
+          }}
+          {{ $upcoming = $upcoming | append $entry }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+
+  {{/* Tri chronologique croissant des matchs à venir */}}
+  {{ $sortedUpcoming := sort $upcoming "sortKey" "asc" }}
+
+  <!-- PROCHAIN MATCH -->
+  {{ with index $sortedUpcoming 0 }}
     <div class="section-heading">
-    <h2>Prochain <span>match</span></h2>
+      <h2>Prochain <span>match</span></h2>
     </div>
     {{ if in (.venue | default "") "Sierre" }}
       {{ partial "match-card.html" (dict
@@ -52,11 +85,10 @@
         "venue" (.venue | default "Lieu à préciser")
       ) }}
     {{ end }}
-
   {{ end }}
 
   <!-- CALENDRIER -->
-  {{ with .Params.fixtures }}
+  {{ with $sortedUpcoming }}
   <div class="calendar-header">
     <h2>Calendrier</h2>
     {{ with $.OutputFormats.Get "ICS" }}
@@ -96,8 +128,44 @@
     </table>
   </div>
   {{ end }}
+
 <!-- RESULTATS -->
-  {{ with .Params.results }}
+  {{ $pastResults := slice }}
+  {{ range .Params.results }}
+    {{ if .date }}
+      {{ $raw := strings.TrimSpace (printf "%v" .date) }}
+      {{ $parts := split $raw " " }}
+      {{ $dParts := split (index $parts 0) "." }}
+      {{ if eq (len $dParts) 3 }}
+        {{ $day := printf "%02d" (int (strings.TrimPrefix "0" (strings.TrimSpace (index $dParts 0)))) }}
+        {{ $month := printf "%02d" (int (strings.TrimPrefix "0" (strings.TrimSpace (index $dParts 1)))) }}
+        {{ $year := strings.TrimSpace (index $dParts 2) }}
+        {{ $hm := "00:00" }}
+        {{ if ge (len $parts) 2 }}
+          {{ $hm = strings.TrimSpace (index $parts 1) }}
+        {{ end }}
+        {{ $iso := printf "%s-%s-%sT%s:00+01:00" $year $month $day $hm }}
+        {{ $resultDate := time.AsTime $iso }}
+
+        {{ if le $resultDate.Unix $now.Unix }}
+          {{ $entry := dict
+            "sortKey" (printf "%020d" $resultDate.Unix)
+            "date" .date
+            "venueType" .venueType
+            "opponent" .opponent
+            "type" .type
+            "score" .score
+            "gameNr" .gameNr
+          }}
+          {{ $pastResults = $pastResults | append $entry }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+
+  {{ $sortedResults := sort $pastResults "sortKey" "desc" }}
+
+  {{ with $sortedResults }}
   <h2>Résultats</h2>
   <div id="Resultats" class="table-wrap">
     <table class="table-striped">
