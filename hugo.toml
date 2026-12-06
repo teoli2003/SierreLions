@@ -11,6 +11,7 @@ disableKinds = ["section", "taxonomy", "term"]
   description = "Club de streethockey Sierre Lions"
   instagram = "https://www.instagram.com/sierre_lions/"
   facebook = "https://www.facebook.com/Sierre.Lions/"
+  tiktok = "https://www.tiktok.com/@sierre.lions/"
   logo = "images/sierre-logo.png"
   email = "secretariat@sierre-lions.ch"
 
