@@ -7,7 +7,7 @@ description: "Le stade d'Écossia."
 Les Sierre Lions jouent et s'entraînent au stade d'Écossia à Sierre.
 
 {{< img src="images/stade.png" alt="Carte montrant le centre sportif d'Écossia ainsi que le centre de Sierre" >}}
-<small>_&copy; OpenStreetMap_</small>
+{{< credit >}}*&copy; OpenStreetMap*{{< /credit >}}
 
 **Accès en transports publics**: ligne 1 arrêt Noës Écossia
 
