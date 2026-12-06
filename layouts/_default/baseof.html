@@ -7,9 +7,17 @@
   <title>{{ if .Title }}{{ .Title }} · {{ end }}{{ site.Title }}</title>
 
   {{ if eq .Section "equipes" }}
+    {{ $teamData := dict }}
+    {{ with .File }}
+      {{ $slug := .ContentBaseName }}
+      {{ range where hugo.Data.teams "page" $slug }}
+        {{ $teamData = . }}
+      {{ end }}
+    {{ end }}
     {{ $clubLogo := cond (isset site.Params "logo") site.Params.logo "images/sierre-logo.png" }}
-    {{ $ogImage := cond (isset .Params "heroImage") .Params.heroImage $clubLogo }}
-    {{ $teamName := strings.TrimSuffix " 1" .Title }}
+    {{ $ogImage := $teamData.heroImage | default $clubLogo }}
+    {{ $rawTeamName := $teamData.teamName | default .Title }}
+    {{ $teamName := strings.TrimSuffix " 1" $rawTeamName }}
     {{ $ogDesc := .Description | default (printf "Découvrez l'équipe %s des Sierre Lions : calendrier, résultats, classement et actualités." $teamName) }}
 
     <!-- Open Graph : Équipe -->
