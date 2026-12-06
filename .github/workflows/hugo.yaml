@@ -35,7 +35,7 @@ jobs:
         run: pip install pyyaml jsonschema
 
       - name: Validate YAML files
-        run: python scripts/validator/validate.py
+        run: python scripts/yaml-validator/validate.py
 
   build:
     needs: validate-yaml
