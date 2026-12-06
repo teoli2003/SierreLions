@@ -2,8 +2,8 @@ name: Update league, fixtures, and team data from SSH site
 
 on:
   schedule:
-    # Exécution quotidienne à 06:13 UTC (07:13 en hiver / 08:13 en été en heure locale suisse)
-    - cron: "13 6 * * *"
+    # Exécution quotidienne à XX:13
+    - cron: "13 * * * *"
   #schedule:
     # temporary scheduling for testing
     #- cron: '*/5 * * * *'
