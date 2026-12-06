@@ -5,6 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{{ .Description | default site.Params.description }}">
   <title>{{ if .Title }}{{ .Title }} · {{ end }}{{ site.Title }}</title>
+
+  {{ if eq .Section "equipes" }}
+    {{ $clubLogo := cond (isset site.Params "logo") site.Params.logo "images/sierre-logo.png" }}
+    {{ $ogImage := cond (isset .Params "heroImage") .Params.heroImage $clubLogo }}
+    {{ $teamName := strings.TrimSuffix " 1" .Title }}
+    {{ $ogDesc := .Description | default (printf "Découvrez l'équipe %s des Sierre Lions : calendrier, résultats, classement et actualités." $teamName) }}
+
+    <!-- Open Graph : Équipe -->
+    <meta property="og:site_name" content="Sierre Lions">
+    <meta property="og:locale" content="fr_CH">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{ $teamName }} — Sierre Lions">
+    <meta property="og:description" content="{{ $ogDesc }}">
+    <meta property="og:url" content="{{ .Permalink }}">
+    <meta property="og:image" content="{{ strings.TrimPrefix "/" $ogImage | absURL }}">
+    <meta property="og:image:alt" content="Logo de {{ $teamName }}">
+  {{ else }}
+    <!-- Open Graph : Autres sous-pages -->
+    <meta property="og:site_name" content="Sierre Lions">
+    <meta property="og:locale" content="fr_CH">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Sierre Lions — Street Hockey">
+    <meta property="og:description" content="Sierre Lions — club de streethockey. Toutes nos équipes, résultats, actualités et recrutement.">
+    <meta property="og:url" content="{{ .Permalink }}">
+    <meta property="og:image" content="{{ "images/sierre-logo.png" | absURL }}">
+    <meta property="og:image:alt" content="Logo de Sierre Lions">
+  {{ end }}
+
   <link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
   <link rel="icon" href="{{ "images/favicon.ico" | relURL }}" sizes="any">
 </head>
