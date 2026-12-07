@@ -49,6 +49,7 @@ jobs:
           fi
           python -m pip install requests
           python -m pip install bs4
+          python -m pip install pyyaml
 
       - name: Run update_db.sh script
         env:
