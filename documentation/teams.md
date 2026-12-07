@@ -1,4 +1,4 @@
-## Gérer les équipes(`data/news.yaml`)
+## Gérer les équipes(`data/teams.yaml`)
 
 Ce guide explique comment ajouter une nouvelle équipe dans le site **Sierre Lions** à partir de `data/teams.yaml` et des pages associées dans `/content/equipes/`.
 
