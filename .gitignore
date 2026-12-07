@@ -4,6 +4,7 @@
 /public/
 /resources/_gen/
 .hugo_build.lock
+/documentation/*.pdf
 
 # ==========================================
 # Dépendances (Node.js / PostCSS / Tailwind / Modules)

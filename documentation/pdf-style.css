@@ -1,0 +1,314 @@
+/* ==========================================
+   SIERRE LIONS — STYLE PDF (PANDOC + WEASYPRINT)
+   ========================================== */
+
+:root {
+    --sl-black: #0b0b0d;
+    --sl-panel: #151518;
+    --sl-panel-light: #f4f3ef;
+    --sl-red: #c81019;
+    --sl-red-dark: #7b0710;
+    --sl-yellow: #ffc400;
+    --sl-yellow-dark: #b88b00;
+    --sl-white: #f7f5f0;
+    --sl-ink: #171719;
+    --sl-muted: #5c5a57;
+    --sl-border: #d8d5cd;
+    --sl-font-body: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    --sl-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@page {
+    size: A4;
+    margin: 22mm 16mm 20mm 16mm;
+
+    @top-left {
+        content: "SIERRE LIONS";
+        font-family: var(--sl-font-body);
+        font-size: 8pt;
+        font-weight: 900;
+        letter-spacing: .12em;
+        color: var(--sl-red);
+        padding-bottom: 4pt;
+    }
+
+    @top-center {
+        content: "";
+        font-family: var(--sl-font-body);
+        font-size: 8pt;
+        font-weight: 700;
+        letter-spacing: .08em;
+        color: var(--sl-muted);
+        padding-bottom: 4pt;
+    }
+
+    @top-right {
+        content: "DOCUMENTATION";
+        font-family: var(--sl-font-body);
+        font-size: 8pt;
+        font-weight: 900;
+        letter-spacing: .12em;
+        color: var(--sl-muted);
+        padding-bottom: 4pt;
+    }
+
+    @bottom-left {
+        content: "Sierre Lions — Guide de publication";
+        font-family: var(--sl-font-body);
+        font-size: 8pt;
+        color: var(--sl-muted);
+        border-top: 1px solid var(--sl-border);
+        padding-top: 4pt;
+    }
+
+    @bottom-right {
+        content: "Page " counter(page) " / " counter(pages);
+        font-family: var(--sl-font-body);
+        font-size: 8pt;
+        font-weight: 700;
+        color: var(--sl-ink);
+        border-top: 1px solid var(--sl-border);
+        padding-top: 4pt;
+    }
+}
+
+@page :first {
+    margin-top: 16mm;
+
+    @top-left {
+        content: none;
+        border: none;
+    }
+
+    @top-center {
+        content: none;
+        border: none;
+    }
+
+    @top-right {
+        content: none;
+        border: none;
+    }
+}
+
+body {
+    margin: 0;
+    font-family: var(--sl-font-body);
+    font-size: 10pt;
+    line-height: 1.55;
+    color: var(--sl-ink);
+    background: #ffffff;
+}
+
+/* Bandeau d'en-tête en haut de la première page */
+h1:first-of-type {
+    margin-top: 0;
+    padding: 14pt 16pt;
+    background: linear-gradient(120deg, var(--sl-black) 62%, var(--sl-red-dark) 100%);
+    color: var(--sl-white);
+    border-left: 5pt solid var(--sl-yellow);
+    border-bottom: 2.5pt solid var(--sl-red);
+    font-size: 18pt;
+    font-weight: 900;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    break-after: avoid;
+}
+
+h1 {
+    font-size: 15pt;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+    color: var(--sl-ink);
+    border-left: 4pt solid var(--sl-red);
+    padding-left: 8pt;
+    margin-top: 18pt;
+    margin-bottom: 8pt;
+    break-after: avoid;
+}
+
+h2 {
+    font-size: 12pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+    color: var(--sl-ink);
+    border-bottom: 1.5pt solid var(--sl-yellow);
+    padding-bottom: 3pt;
+    margin-top: 15pt;
+    margin-bottom: 7pt;
+    break-after: avoid;
+    page-break-before: always;
+    break-before: page;
+}
+
+/* Pas de saut de page avant le titre de la table des matières (géré par #TOC) */
+#TOC h2 {
+    page-break-before: auto;
+    break-before: auto;
+}
+
+h3 {
+    font-size: 10.5pt;
+    font-weight: 800;
+    color: var(--sl-red-dark);
+    border-bottom: 1pt solid var(--sl-red-dark);
+    padding-bottom: 1.5pt;
+    margin-top: 11pt;
+    margin-bottom: 5pt;
+    break-after: avoid;
+}
+
+/* Pas de ligne séparatrice (<hr>) entre deux <h3> successifs */
+h3 + hr {
+    display: none;
+}
+
+p, ul, ol {
+    margin-top: 0;
+    margin-bottom: 8pt;
+}
+
+ul, ol {
+    padding-left: 16pt;
+}
+
+li {
+    margin-bottom: 3pt;
+}
+
+a {
+    color: var(--sl-red-dark);
+    text-decoration: underline;
+    text-underline-offset: 2pt;
+}
+
+/* Code inline */
+code {
+    font-family: var(--sl-font-mono);
+    font-size: 0.88em;
+    background: var(--sl-panel-light);
+    color: var(--sl-ink);
+    border: 1px solid var(--sl-border);
+    padding: 1pt 3.5pt;
+    border-radius: 3pt;
+}
+
+/* Blocs de code (YAML, bash, etc.) */
+pre {
+    background: var(--sl-black);
+    color: var(--sl-white);
+    border: 1px solid #2a2a30;
+    border-left: 4pt solid var(--sl-yellow);
+    border-radius: 4pt;
+    padding: 9pt 11pt;
+    margin: 8pt 0 11pt;
+    break-inside: avoid;
+}
+
+pre code {
+    background: transparent;
+    color: inherit;
+    border: none;
+    padding: 0;
+    font-size: 8.4pt;
+    line-height: 1.42;
+}
+
+/* Citations / notes */
+blockquote {
+    background: #fffbeb;
+    border: 1px solid #f3d46b;
+    border-left: 4pt solid var(--sl-yellow);
+    color: var(--sl-ink);
+    margin: 9pt 0 11pt;
+    padding: 7pt 10pt;
+    border-radius: 0 4pt 4pt 0;
+    break-inside: avoid;
+}
+
+blockquote p:last-child {
+    margin-bottom: 0;
+}
+
+/* Tableaux */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 9pt 0 12pt;
+    font-size: 9pt;
+    border: 1px solid var(--sl-border);
+    break-inside: avoid;
+}
+
+thead th {
+    background: var(--sl-black);
+    color: var(--sl-yellow);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    font-size: 8pt;
+    text-align: left;
+    padding: 6pt 8pt;
+    border-bottom: 2pt solid var(--sl-red);
+}
+
+tbody td {
+    padding: 6pt 8pt;
+    border-bottom: 1px solid var(--sl-border);
+    vertical-align: top;
+}
+
+tbody tr:nth-child(even) td {
+    background: var(--sl-panel-light);
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid var(--sl-border);
+    margin: 14pt 0;
+}
+
+/* Commence chaque titre de niveau 1 (hors premier bandeau) sur une nouvelle page */
+h1:not(:first-of-type) {
+    page-break-before: always;
+    break-before: page;
+}
+
+/* Saut de page après la table des matières */
+#TOC {
+    break-after: page;
+    page-break-after: always;
+}
+
+/* Table des matières : liens inline fiables dans Aperçu macOS */
+#TOC ul {
+    list-style: none;
+    padding-left: 14pt;
+    margin: 4pt 0;
+}
+
+#TOC > ul {
+    padding-left: 0;
+}
+
+#TOC li {
+    margin-bottom: 4pt;
+}
+
+#TOC a {
+    display: inline;
+    text-decoration: none;
+    color: var(--sl-red-dark);
+}
+
+#TOC a::after {
+    content: " — p. " target-counter(attr(href), page);
+    font-weight: 700;
+    color: var(--sl-ink);
+}
