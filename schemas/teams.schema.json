@@ -17,7 +17,8 @@
         "description",
         "page",
         "teamName",
-        "newsId"
+        "newsId",
+        "clubs"
       ],
       "properties": {
         "title": {
@@ -40,6 +41,23 @@
           "type": "string",
           "minLength": 1,
           "description": "Nom complet de l'équipe."
+        },
+        "league": {
+          "type": "integer",
+          "description": "ID du championnat sur le site de la SSH."
+        },
+        "cup": {
+          "type": "integer",
+          "description": "ID de la coupe sur le site de la SSH."
+        },
+        "clubs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
         },
         "newsId": {
           "type": "string",

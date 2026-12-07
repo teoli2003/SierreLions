@@ -1,7 +1,10 @@
 - title: "1ère équipe"
   description: "Compétition, intensité et ambition."
   page: "premiere"
-  teamName: "Sierre Lions"
+  teamName: "Sierre Lions 1"
+  league: 292
+  cup: 300
+  clubs: [ "Sierre Lions" ]
   newsId: "premier"
   championship: "National League"
   heroImage: "/images/sierre-lions-logo.svg"
@@ -10,6 +13,9 @@
   description: "Notre deuxième équipe. Le collectif et le plaisir du jeu."
   page: "equipe2"
   teamName: "Sierre Lions 2"
+  league: 2105
+  cup: 300
+  clubs: [ "Sierre Lions" ]
   newsId: "equipe2"
   championship: "Classic League Team Ouest"
   heroImage: "/images/sierre-lions-2-logo.png"
@@ -18,6 +24,8 @@
   description: "Formation, progression et passion. Pour garçons et filles."
   page: "u18"
   teamName: "Sierre Lions U18"
+  league: 296
+  clubs: [ "Sierre Lions" ]
   newsId: "U18"
   championship: "Championnat national U18"
   heroImage: "/images/sierre-lions-u18-logo.png"
@@ -26,6 +34,8 @@
   description: "L'apprentissage! En collaboration avec Dorénaz. Pour garçons et filles."
   page: "u12"
   teamName: "SHC Valais U12"
+  league: 2111
+  clubs: [ "Sierre Lions", "SHC Diabla" ]
   newsId: "U12"
   championship: "Championnat terrain réduit U12"
 
@@ -33,6 +43,8 @@
   description: "L'initiation! En collaboration avec Dorénaz. Pour garçons et filles."
   page: "u9"
   teamName: "SHC Valais U9"
+  league: 2112
+  clubs: [ "Sierre Lions" ]
   newsId: "U9"
   championship: "Région B U9"
 
@@ -40,12 +52,15 @@
   description: "Les anciens se donnent, puis font la fête."
   page: "veterans"
   teamName: "Sierre Lions Veterans"
+  clubs: [ "Sierre Lions" ]
   newsId: "veterans"
 
 - title: "Équipe féminine"
   description: "Une équipe et une ambition."
   page: "feminine"
   teamName: "SHC Valais Femmes"
+  league: 295
+  clubs: [ "Sierre Lions", "SHC Diabla" ]
   newsId: "feminines"
   championship: "Championnat suisse"
   heroImage: "/images/shc-valais-feminin.png"
