@@ -5,7 +5,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
 
-INPUT_FILES=("news.md" "sponsors.md")
+INPUT_FILES=("news.md" "sponsors.md" "teams.md")
 CSS_FILE="pdf-style.css"
 OUTPUT_PDF="maintenance.pdf"
 
