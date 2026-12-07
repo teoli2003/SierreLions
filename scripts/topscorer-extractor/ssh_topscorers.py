@@ -11,6 +11,7 @@ enregistré (--file), et ne garde que les joueurs du club demandé.
 Usage :
     python ssh_topscorers.py --league 292 --club "Oberwil Rebells"            # YAML sur stdout
     python ssh_topscorers.py --league 292 --club "Oberwil Rebells" -o equipe.md
+    python ssh_topscorers.py --league 292 --club "Oberwil Rebells" "SV Gals"   # plusieurs clubs : « OU »
     python ssh_topscorers.py --file topscorer.html --club "SV Gals"
 
 Option -o : le fichier indiqué doit être un fichier Markdown (ou autre) dont l'en-tête YAML
@@ -197,10 +198,11 @@ def parse_scorers(html):
     return players, soup.select_one(".paginavigation") is not None
 
 
-def filter_club(players, club, partial):
+def filter_club(players, clubs, partial):
     """
-    Ne garde que les joueurs du club demandé. Comparaison sur les noms normalisés
-    (cf. norm_club) : égalité exacte par défaut, sous-chaîne avec --partial.
+    Ne garde que les joueurs d'AU MOINS UN des clubs demandés (« OU » : `clubs` est une liste).
+    Comparaison sur les noms normalisés (cf. norm_club) : égalité exacte par défaut,
+    sous-chaîne avec --partial.
 
     Le champ « club » de la page désigne le CLUB, pas l'équipe : « Oberwil Rebells » regroupe
     les joueurs des équipes 1 et 2, et la page ne permet pas de les distinguer. Un numéro
@@ -208,10 +210,10 @@ def filter_club(players, club, partial):
     automatiquement, car certains noms de club se terminent par un nombre
     (« SHC Belpa 1107 »).
     """
-    target = norm_club(club)
+    targets = [norm_club(c) for c in clubs]
     if partial:
-        return [p for p in players if target in norm_club(p["club"])]
-    return [p for p in players if norm_club(p["club"]) == target]
+        return [p for p in players if any(t in norm_club(p["club"]) for t in targets)]
+    return [p for p in players if norm_club(p["club"]) in targets]
 
 
 def row_key(p):
@@ -429,8 +431,10 @@ def main():
     src = ap.add_mutually_exclusive_group(required=True)
     src.add_argument("--league", help="numéro de ligue (?league=), ex. 292")
     src.add_argument("--file", help="fichier HTML déjà enregistré de la page « Topscorer »")
-    ap.add_argument("--club", required=True,
-                    help='nom du CLUB (sans numéro d\'équipe), ex. "Oberwil Rebells"')
+    ap.add_argument("--club", required=True, nargs="+", metavar="CLUB",
+                    help='nom du CLUB (sans numéro d\'équipe), ex. "Oberwil Rebells" ; '
+                         'plusieurs noms possibles (--club "A" "B") : un joueur est gardé '
+                         's\'il appartient à l\'un d\'eux (« OU »)')
     ap.add_argument("--partial", action="store_true",
                     help="correspondance par sous-chaîne au lieu de l'égalité exacte")
     ap.add_argument("--dedupe", action="store_true",
@@ -456,7 +460,8 @@ def main():
               "le résultat peut être incomplet.", file=sys.stderr)
 
     selected = filter_club(players, args.club, args.partial)
-    print(f"[buteurs] {len(players)} joueurs sur la page, {len(selected)} pour « {args.club} »",
+    clubs_label = " » ou « ".join(args.club)
+    print(f"[buteurs] {len(players)} joueurs sur la page, {len(selected)} pour « {clubs_label} »",
           file=sys.stderr)
 
     # Lignes strictement identiques : la page en contient (ex. deux fois « Jan Pavlík » avec les
@@ -475,7 +480,7 @@ def main():
         # Résultat légitime (aucun joueur du club dans la ligue) OU faute de frappe :
         # on liste les clubs présents pour permettre de les distinguer.
         clubs = sorted({p["club"] for p in players})
-        print("Aucun joueur de ce club. Clubs présents dans le tableau : " + "; ".join(clubs),
+        print("Aucun joueur de ce(s) club(s). Clubs présents dans le tableau : " + "; ".join(clubs),
               file=sys.stderr)
 
     yaml_text = to_yaml(selected)
