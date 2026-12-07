@@ -29,8 +29,6 @@ Ajoutez la nouvelle entrée dans `data/sponsors.yaml` en respectant l'indentatio
   logo: "images/sponsors/nouveau-partenaire.svg"
 ```
 
----
-
 ### Le champ `type` (catégories de sponsors)
 
 Le champ `type` permet de regrouper les sponsors par niveau de partenariat sur le site.
@@ -40,8 +38,6 @@ Le champ `type` permet de regrouper les sponsors par niveau de partenariat sur l
 | `or` | Partenaires principaux (catégorie Or) |
 | `rouge` | Partenaires secondaires / soutiens (catégorie Rouge) |
 
----
-
 ### Retirer entièrement un sponsor
 
 Pour retirer définitivement un sponsor :
@@ -50,8 +46,6 @@ Pour retirer définitivement un sponsor :
 2. *(Optionnel)* **Supprimez le logo associé** dans `/static/images/sponsors/` s'il n'est plus utilisé ailleurs, dans le même commit ou la même Pull Request.
 
 > **Attention :** conformément au schéma (`minItems: 1`), le fichier `data/sponsors.yaml` ne peut pas être entièrement vide ; il doit toujours conserver au moins une entrée valide.
-
----
 
 ### Créer un nouveau groupe de sponsors
 
@@ -95,8 +89,6 @@ Pour que les sponsors de cette nouvelle catégorie apparaissent sur le site, ajo
 
 Vous pouvez ensuite utiliser `type: "bronze"` dans `data/sponsors.yaml`.
 
----
-
 ### Méthode 1 : Mise à jour en local (Git)
 
 1. Récupérez la dernière version du dépôt :
@@ -123,8 +115,6 @@ Vous pouvez ensuite utiliser `type: "bronze"` dans `data/sponsors.yaml`.
    ```
 
 6. Ouvrez une **Pull Request (PR)** sur GitHub si vous travaillez sur une branche, ou fusionnez directement si vous avez les droits et que le workflow le permet.
-
----
 
 ### Méthode 2 : Mise à jour via l'interface GitHub
 

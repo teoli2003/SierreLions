@@ -1,8 +1,8 @@
-## Ajouter une nouvelle actualité (`news.yaml`)
+## Ajouter une nouvelle actualité (`data/news.yaml`)
 
 Ce guide explique comment publier une nouvelle actualité dans le dépôt `teoli2003/SierreLions` en modifiant le fichier `news.yaml` conformément au schéma `news.schema.json`.
 
-### Structure d'une entrée dans `news.yaml`
+### Structure d'une entrée dans `data/news.yaml`
 
 Le fichier `news.yaml` contient une liste d'actualités. Chaque élément doit respecter les règles du schéma (aucune propriété supplémentaire non prévue n'est autorisée).
 
@@ -38,7 +38,6 @@ Ajoutez la nouvelle entrée dans `news.yaml` en respectant l'indentation en espa
     - U12
 ```
 
----
 
 ### Comprendre les dates, les heures, `startdate` et `enddate`
 
@@ -53,7 +52,6 @@ Les champs `startdate` et `enddate` définissent la **fenêtre de publication** 
 - **`startdate`** : moment à partir duquel l'actualité est active/affichée.
 - **`enddate`** : moment à partir duquel l'actualité expire et n'est plus affichée. Vérifiez que `enddate` est bien postérieure à `startdate` et couvre toute la durée souhaitée.
 
----
 
 ### Le champ `visibility`
 
@@ -91,8 +89,6 @@ Les champs `startdate` et `enddate` définissent la **fenêtre de publication** 
 | `veterans` | S'affiche sur la page des vétérans |
 | `feminines` | S'affiche sur la page de l'équipe féminine |
 
----
-
 ### Retirer entièrement une actualité
 
 Pour retirer définitivement une actualité de la publication, vous avez deux options selon votre besoin :
@@ -103,8 +99,6 @@ Pour retirer définitivement une actualité de la publication, vous avez deux op
    - avancez `enddate` à une date/heure déjà passée.
 
 *(Optionnel)* Si l'actualité utilisait une image locale dédiée dans `images/news/` qui n'est plus utilisée ailleurs, vous pouvez également supprimer ce fichier image dans le même commit ou la même PR.
-
----
 
 ### Méthode 1 : Mise à jour en local (Git)
 
@@ -132,8 +126,6 @@ Pour retirer définitivement une actualité de la publication, vous avez deux op
    ```
 
 6. Ouvrez une **Pull Request (PR)** sur GitHub si vous travaillez sur une branche, ou fusionnez directement si vous avez les droits et que le workflow le permet.
-
----
 
 ### Méthode 2 : Mise à jour via l'interface GitHub
 

@@ -4,12 +4,11 @@
 
 :root {
     --sl-black: #0b0b0d;
-    --sl-panel: #151518;
     --sl-panel-light: #f4f3ef;
+    --sl-code-bg: #f3f1ef;
     --sl-red: #c81019;
     --sl-red-dark: #7b0710;
     --sl-yellow: #ffc400;
-    --sl-yellow-dark: #b88b00;
     --sl-white: #f7f5f0;
     --sl-ink: #171719;
     --sl-muted: #5c5a57;
@@ -28,7 +27,7 @@
         font-size: 8pt;
         font-weight: 900;
         letter-spacing: .12em;
-        color: var(--sl-red);
+        color: var(--sl-red-dark);
         padding-bottom: 4pt;
     }
 
@@ -57,7 +56,7 @@
         font-family: var(--sl-font-body);
         font-size: 8pt;
         color: var(--sl-muted);
-        border-top: 1px solid var(--sl-border);
+        border-top: none;
         padding-top: 4pt;
     }
 
@@ -67,7 +66,7 @@
         font-size: 8pt;
         font-weight: 700;
         color: var(--sl-ink);
-        border-top: 1px solid var(--sl-border);
+        border-top: none;
         padding-top: 4pt;
     }
 }
@@ -107,7 +106,7 @@ h1:first-of-type {
     background: linear-gradient(120deg, var(--sl-black) 62%, var(--sl-red-dark) 100%);
     color: var(--sl-white);
     border-left: 5pt solid var(--sl-yellow);
-    border-bottom: 2.5pt solid var(--sl-red);
+    border-bottom: none;
     font-size: 18pt;
     font-weight: 900;
     letter-spacing: .04em;
@@ -160,8 +159,8 @@ h3 {
     break-after: avoid;
 }
 
-/* Pas de ligne séparatrice (<hr>) entre deux <h3> successifs */
-h3 + hr {
+/* Masque les lignes horizontales Markdown (<hr>) */
+hr {
     display: none;
 }
 
@@ -197,9 +196,9 @@ code {
 
 /* Blocs de code (YAML, bash, etc.) */
 pre {
-    background: var(--sl-black);
-    color: var(--sl-white);
-    border: 1px solid #2a2a30;
+    background: var(--sl-panel-light);
+    color: var(--sl-ink);
+    border: 1px solid var(--sl-border);
     border-left: 4pt solid var(--sl-yellow);
     border-radius: 4pt;
     padding: 9pt 11pt;
@@ -251,7 +250,18 @@ thead th {
     font-size: 8pt;
     text-align: left;
     padding: 6pt 8pt;
-    border-bottom: 2pt solid var(--sl-red);
+    border-top: 1px solid var(--sl-black);
+    border-bottom: none;
+    border-left: none;
+    border-right: none;
+}
+
+thead th:first-child {
+    border-left: 1px solid var(--sl-black);
+}
+
+thead th:last-child {
+    border-right: 1px solid var(--sl-black);
 }
 
 tbody td {
@@ -268,12 +278,6 @@ tbody tr:last-child td {
     border-bottom: none;
 }
 
-hr {
-    border: none;
-    border-top: 1px solid var(--sl-border);
-    margin: 14pt 0;
-}
-
 /* Commence chaque titre de niveau 1 (hors premier bandeau) sur une nouvelle page */
 h1:not(:first-of-type) {
     page-break-before: always;
@@ -286,7 +290,7 @@ h1:not(:first-of-type) {
     page-break-after: always;
 }
 
-/* Table des matières : liens inline fiables dans Aperçu macOS */
+/* Table des matières : numéros de page alignés tout à droite */
 #TOC ul {
     list-style: none;
     padding-left: 14pt;
@@ -302,13 +306,18 @@ h1:not(:first-of-type) {
 }
 
 #TOC a {
-    display: inline;
+    display: table;
+    width: 100%;
     text-decoration: none;
     color: var(--sl-red-dark);
 }
 
 #TOC a::after {
-    content: " — p. " target-counter(attr(href), page);
+    content: target-counter(attr(href), page);
+    display: table-cell;
+    text-align: right;
+    vertical-align: baseline;
     font-weight: 700;
     color: var(--sl-ink);
+    padding-left: 8pt;
 }
