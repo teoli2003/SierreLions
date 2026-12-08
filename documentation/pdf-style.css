@@ -215,8 +215,11 @@ pre code {
     line-height: 1.42;
 }
 
-/* Citations / notes */
-blockquote {
+/* Attentions / avertissements (jaune par défaut sur blockquote et classes dédiées) */
+blockquote,
+.attention,
+.warning,
+.caution {
     background: #fffbeb;
     border: 1px solid #f3d46b;
     border-left: 4pt solid var(--sl-yellow);
@@ -227,7 +230,26 @@ blockquote {
     break-inside: avoid;
 }
 
-blockquote p:last-child {
+blockquote p:last-child,
+.attention p:last-child,
+.warning p:last-child,
+.caution p:last-child {
+    margin-bottom: 0;
+}
+
+/* Notes d'information (gris clair au centre, gris foncé sur le tour) */
+.note {
+    background: var(--sl-panel-light);
+    border: 1px solid var(--sl-muted);
+    border-left: 4pt solid var(--sl-muted);
+    color: var(--sl-ink);
+    margin: 9pt 0 11pt;
+    padding: 7pt 10pt;
+    border-radius: 0 4pt 4pt 0;
+    break-inside: avoid;
+}
+
+.note p:last-child {
     margin-bottom: 0;
 }
 

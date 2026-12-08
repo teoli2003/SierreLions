@@ -85,7 +85,9 @@ Pour que les sponsors de cette nouvelle catégorie apparaissent sur le site, ajo
 </section>
 ```
 
-*(Note : veillez à donner un `id` unique à chaque balise `<h2>` — par exemple `partners-bronze-title` — et à le reporter dans l'attribut `aria-labelledby` de la `<section>` correspondante.)*
+::: note
+**Note :** veillez à donner un `id` unique à chaque balise `<h2>` — par exemple `partners-bronze-title` — et à le reporter dans l'attribut `aria-labelledby` de la `<section>` correspondante.
+:::
 
 Vous pouvez ensuite utiliser `type: "bronze"` dans `data/sponsors.yaml`.
 

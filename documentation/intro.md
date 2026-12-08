@@ -86,7 +86,9 @@ Si Git est le moteur sur votre ordinateur, **GitHub** est un site web qui sert d
 * Il permet de mettre votre travail en sécurité : si votre ordinateur tombe en panne, tout est sur GitHub.
 * Il permet le travail d'équipe : plusieurs personnes peuvent récupérer le projet (on dit _Pull_), faire des modifications chez elles, et les renvoyer sur GitHub (on dit _Push_).
 
-> **Note :** La procédure détaillée pour installer et configurer Git sur un ordinateur Windows est disponible en annexe à la fin de cette documentation.
+::: note
+**Note :** La procédure détaillée pour installer et configurer Git sur un ordinateur Windows est disponible en annexe à la fin de cette documentation.
+:::
 
 ### La magie de l'automatisation : le workflow « Build and Deploy »
 
