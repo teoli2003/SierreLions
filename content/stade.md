@@ -10,7 +10,7 @@ Les Sierre Lions jouent et s'entraînent au complexe sportif d'Écossia à Sierr
 
 ## Un terrain moderne
 
-Le terrain, rénové en 2024 à l'initiative du club avec le soutien de la Ville de Sierre, est doté d'une revêtement synthétique de dalles modulaires en plastique, répondant, aux normes internationales de la discipline. les bandes entourant la surface de jeu sont souples et des protections en plexiglas ont été installées derrière les buts.
+Le terrain, rénové en 2024 à l'initiative du club avec le soutien de la Ville de Sierre, est doté d'une revêtement synthétique de dalles modulaires en plastique, répondant aux normes internationales de la discipline. les bandes entourant la surface de jeu sont souples et des protections en plexiglas ont été installées derrière les buts.
 
 ## Accès
 
