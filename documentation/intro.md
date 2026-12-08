@@ -35,7 +35,7 @@ Une fois que votre navigateur a reçu le HTML et le CSS, il les assemble instant
 
 Maintenant que vous savez qu'un site web est composé de fichiers HTML et CSS, se pose une question : comment fabrique-t-on ces fichiers ?
 
-### Site dynamique vs Site statique
+### Site dynamique vs site statique
 
 Il existe deux grandes familles de sites web :
 
