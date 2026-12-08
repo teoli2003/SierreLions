@@ -1,6 +1,6 @@
 ## Introduction à la maintenance de Sierre Lions
 
-Bienvenue dans cette documentation ! Ce guide a été conçu pour vous accompagner pas à pas dans la compréhension et la gestion de www.sierrelions.ch. Que vous souhaitiez simplement modifier un texte ou comprendre ce qui se passe « sous le capot » lorsque vous cliquez sur un bouton, ce document pose les bases nécessaires. Nous allons explorer ensemble comment fonctionne Internet, comment un outil comme **Hugo** fabrique vos pages web, et comment **Git** et **GitHub** permettent de sauvegarder et de publier automatiquement votre travail en ligne. Aucune connaissance technique préalable n'est requise : tout est expliqué avec des métaphores du quotidien.
+Bienvenue dans cette documentation ! Ce guide a été conçu pour vous accompagner pas à pas dans la compréhension et la gestion de `www.sierrelions.ch`. Que vous souhaitiez simplement modifier un texte ou comprendre ce qui se passe « sous le capot » lorsque vous cliquez sur un bouton, ce document pose les bases nécessaires. Nous allons explorer ensemble comment fonctionne Internet, comment un outil comme **Hugo** fabrique vos pages web, et comment **Git** et **GitHub** permettent de sauvegarder et de publier automatiquement votre travail en ligne. Aucune connaissance technique préalable n'est requise : tout est expliqué avec des métaphores du quotidien.
 
 ## Comment fonctionne un site web ?
 
@@ -17,7 +17,7 @@ Dans cette analogie :
 
 Pour obtenir une page web, le Client et le Serveur doivent communiquer dans une langue commune. Ce protocole de communication s'appelle le **HTTP** (ou **HTTPS** lorsqu'il est sécurisé, ce qui est la norme aujourd'hui).
 
-1. **La requête HTTP (La commande)** : Lorsque vous cliquez sur un lien, votre navigateur envoie un message au serveur à travers le réseau Internet. Ce message dit en substance : *« Bonjour, je voudrais voir la page d'accueil, s'il te plaît »*.
+1. **La requête HTTP (La commande)** : Lorsque vous cliquez sur un lien, votre navigateur envoie un message au serveur à travers le réseau Internet. Ce message dit en substance : _« Bonjour, je voudrais voir la page d'accueil, s'il te plaît »_.
 2. **La réponse (Le service)** : Le serveur reçoit la demande, cherche les fichiers correspondants dans sa mémoire et les renvoie vers votre ordinateur.
 
 ![Schéma du fonctionnement Client-Serveur et Requête HTTP](./client_serveur.svg)
@@ -48,7 +48,7 @@ Il existe deux grandes familles de sites web :
 
 Hugo fonctionne comme une usine d'assemblage très rapide :
 
-* D'un côté, vous lui donnez **vos textes bruts** (rédigés dans un format très simple appelé *Markdown*, sans code complexe).
+* D'un côté, vous lui donnez **vos textes bruts** (rédigés dans un format très simple appelé _Markdown_, sans code complexe).
 * De l'autre, vous lui donnez **un thème** (des modèles de mise en page et du CSS).
 * Vous lancez Hugo, et en quelques millisecondes, il fusionne vos textes et le thème pour fabriquer le site web complet (les fichiers HTML et CSS prêts à être envoyés sur un serveur).
 
@@ -72,21 +72,21 @@ Avoir un site généré sur son propre ordinateur est une bonne chose, mais comm
 
 ### Git : la machine à remonter le temps
 
-**Git** est un logiciel installé sur votre ordinateur qui agit comme un système de sauvegarde ultra-intelligent (on appelle cela un *gestionnaire de versions*). 
+**Git** est un logiciel installé sur votre ordinateur qui agit comme un système de sauvegarde ultra-intelligent (on appelle cela un _gestionnaire de versions_).
 
 Imaginez que vous écriviez un livre et que, chaque soir, vous preniez une photo de vos pages modifiées pour garder une trace de votre avancement. Avec Git :
 
-* Chaque sauvegarde s'appelle un **Commit** (une validation), accompagnée d'un petit message explicatif (ex. *« Correction d'une faute sur la page d'accueil »*).
+* Chaque sauvegarde s'appelle un **Commit** (une validation), accompagnée d'un petit message explicatif (ex. _« Correction d'une faute sur la page d'accueil »_).
 * Si vous faites une erreur et effacez tout par mégarde, vous pouvez revenir en arrière à n'importe quelle sauvegarde précédente.
 
 ### GitHub : le coffre-fort en ligne
 
-Si Git est le moteur sur votre ordinateur, **GitHub** est un site web qui sert d'entrepôt en ligne (dans le « Cloud ») pour vos fichiers gérés avec Git. 
+Si Git est le moteur sur votre ordinateur, **GitHub** est un site web qui sert d'entrepôt en ligne (dans le « Cloud ») pour vos fichiers gérés avec Git.
 
 * Il permet de mettre votre travail en sécurité : si votre ordinateur tombe en panne, tout est sur GitHub.
-* Il permet le travail d'équipe : plusieurs personnes peuvent récupérer le projet (on dit *Pull*), faire des modifications chez elles, et les renvoyer sur GitHub (on dit *Push*).
+* Il permet le travail d'équipe : plusieurs personnes peuvent récupérer le projet (on dit _Pull_), faire des modifications chez elles, et les renvoyer sur GitHub (on dit _Push_).
 
-*(Note : La procédure détaillée pour installer et configurer Git sur un ordinateur Windows est disponible en annexe à la fin de cette documentation.)*
+> **Note :** La procédure détaillée pour installer et configurer Git sur un ordinateur Windows est disponible en annexe à la fin de cette documentation.
 
 ### La magie de l'automatisation : le workflow « Build and Deploy »
 

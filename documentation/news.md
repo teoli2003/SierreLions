@@ -14,6 +14,7 @@ Champs obligatoires :
 - `visibility` : liste des sections ou équipes où l'actualité s'affiche.
 
 Champ facultatif :
+
 - `image` : chemin relatif commençant par `images/news/` (avec ou sans `/` initial) ou URL `http://` / `https://` se terminant par `.svg`, `.png`, `.jpg`, `.jpeg`, `.webp` ou `.avif`.
 
 #### Exemple d'entrée (`news.yaml`)
@@ -38,7 +39,6 @@ Ajoutez la nouvelle entrée dans `news.yaml` en respectant l'indentation en espa
     - U12
 ```
 
-
 ### Comprendre les dates, les heures, `startdate` et `enddate`
 
 Les champs `startdate` et `enddate` définissent la **fenêtre de publication** (quand l'actualité commence à être visible et quand elle cesse de l'être) au format **ISO 8601** avec date, heure et fuseau horaire :
@@ -51,7 +51,6 @@ Les champs `startdate` et `enddate` définissent la **fenêtre de publication** 
 - **Fuseau horaire (`+01:00` / `+02:00`)** : indique le décalage par rapport à UTC. En Suisse (`Europe/Zurich`), utilisez `+01:00` en heure d'hiver (CET) et `+02:00` en heure d'été (CEST).
 - **`startdate`** : moment à partir duquel l'actualité est active/affichée.
 - **`enddate`** : moment à partir duquel l'actualité expire et n'est plus affichée. Vérifiez que `enddate` est bien postérieure à `startdate` et couvre toute la durée souhaitée.
-
 
 ### Le champ `visibility`
 

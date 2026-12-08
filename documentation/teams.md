@@ -109,8 +109,10 @@ Pour retirer définitivement une équipe du site, supprimez son entrée de confi
 
 1. Rendez-vous sur `https://github.com/teoli2003/SierreLions`.
 2. Gérez les fichiers annexes :
-   - **Ajout/Modification** : téléversez l'image éventuelle dans `images/` via **Add file > Upload files**, puis créez ou modifiez le fichier dans `content/equipes/`.
-   - **Suppression** : ouvrez le fichier dans `content/equipes/` (et l'image éventuelle dans `images/`), puis cliquez sur **... > Delete file**.
+
+   * **Ajout/Modification** : téléversez l'image éventuelle dans `images/` via **Add file > Upload files**, puis créez ou modifiez le fichier dans `content/equipes/`.
+   * **Suppression** : ouvrez le fichier dans `content/equipes/` (et l'image éventuelle dans `images/`), puis cliquez sur **... > Delete file**.
+
 3. Ouvrez `data/teams.yaml` et cliquez sur l'icône **crayon (Edit this file)** en haut à droite pour ajouter, modifier ou retirer le bloc de l'équipe.
 4. En bas de page, saisissez un message de commit, sélectionnez **Commit directly to the `main` branch** (ou la branche cible), puis cliquez sur **Commit changes**.
 

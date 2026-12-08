@@ -47,7 +47,7 @@ git config --global user.name "Votre Prénom Nom"
 git config --global user.email "votre.email@exemple.com"
 ```
 
-*(Note : Si le terminal ne répond rien et affiche simplement une nouvelle ligne vide, c'est tout à fait normal : cela signifie que la commande a réussi.)*
+> **Note :** Si le terminal ne répond rien et affiche simplement une nouvelle ligne vide, c'est tout à fait normal : cela signifie que la commande a réussi.
 
 ### Étape 4 : La première connexion à GitHub
 
