@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" width="100%" height="100%">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; rx: 12; }
+      .box-client { fill: #eff6ff; stroke: #3b82f6; stroke-width: 2.5; rx: 10; }
+      .box-server { fill: #f0fdf4; stroke: #22c55e; stroke-width: 2.5; rx: 10; }
+      .title { font-family: system-ui, -apple-system, sans-serif; font-size: 18px; font-weight: bold; fill: #1e293b; text-anchor: middle; }
+      .subtitle { font-family: system-ui, -apple-system, sans-serif; font-size: 13px; fill: #475569; text-anchor: middle; }
+      .label-req { font-family: system-ui, -apple-system, sans-serif; font-size: 14px; font-weight: bold; fill: #2563eb; text-anchor: middle; }
+      .label-res { font-family: system-ui, -apple-system, sans-serif; font-size: 14px; font-weight: bold; fill: #16a34a; text-anchor: middle; }
+      .detail { font-family: system-ui, -apple-system, sans-serif; font-size: 12px; fill: #64748b; text-anchor: middle; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22c55e" />
+    </marker>
+  </defs>
+
+  <rect width="800" height="320" class="bg" />
+
+  <rect x="40" y="60" width="210" height="200" class="box-client" />
+  <text x="145" y="100" class="title">Le Client</text>
+  <text x="145" y="125" class="subtitle">(Votre Navigateur Web)</text>
+  <line x1="70" y1="145" x2="220" y2="145" stroke="#bfdbfe" stroke-width="1.5" />
+  <text x="145" y="175" class="detail">1. Demande une page</text>
+  <text x="145" y="200" class="detail">2. Reçoit les fichiers</text>
+  <text x="145" y="225" class="detail">3. Affiche le résultat</text>
+
+  <rect x="550" y="60" width="210" height="200" class="box-server" />
+  <text x="655" y="100" class="title">Le Serveur</text>
+  <text x="655" y="125" class="subtitle">(Ordinateur distant 24h/24)</text>
+  <line x1="580" y1="145" x2="730" y2="145" stroke="#bbf7d0" stroke-width="1.5" />
+  <text x="655" y="175" class="detail">Stocke le site web</text>
+  <text x="655" y="200" class="detail">Écoute les demandes</text>
+  <text x="655" y="225" class="detail">Renvoie les fichiers</text>
+
+  <path d="M 265 115 L 535 115" stroke="#3b82f6" stroke-width="3" fill="none" marker-end="url(#arrow-blue)" />
+  <text x="400" y="95" class="label-req">1. Requête HTTP (La commande)</text>
+  <text x="400" y="135" class="detail">« Je veux la page d'accueil »</text>
+
+  <path d="M 535 205 L 265 205" stroke="#22c55e" stroke-width="3" fill="none" marker-end="url(#arrow-green)" />
+  <text x="400" y="185" class="label-res">2. Réponse (Le plat servi)</text>
+  <text x="400" y="225" class="detail">Fichiers HTML (texte) + CSS (style)</text>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="100%" height="100%">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; rx: 12; }
+      .tree-box { fill: #ffffff; stroke: #cbd5e1; stroke-width: 2; rx: 10; }
+      .folder { font-family: monospace; font-size: 16px; font-weight: bold; fill: #0f172a; }
+      .file { font-family: monospace; font-size: 15px; fill: #334155; }
+      .highlight-folder { font-family: monospace; font-size: 16px; font-weight: bold; fill: #2563eb; }
+      .gen-folder { font-family: monospace; font-size: 16px; font-weight: bold; fill: #16a34a; }
+      .desc { font-family: system-ui, -apple-system, sans-serif; font-size: 14px; fill: #475569; }
+      .desc-bold { font-family: system-ui, -apple-system, sans-serif; font-size: 14px; font-weight: bold; fill: #1e293b; }
+      .line { stroke: #94a3b8; stroke-width: 1.5; fill: none; }
+    </style>
+  </defs>
+
+  <rect width="800" height="360" class="bg" />
+  <rect x="30" y="25" width="740" height="310" class="tree-box" />
+
+  <text x="60" y="65" class="folder">[Dossier] mon-site-web/</text>
+  <text x="340" y="65" class="desc-bold">← Le dossier principal de votre projet</text>
+
+  <line x1="75" y1="75" x2="75" y2="295" class="line" />
+
+  <line x1="75" y1="110" x2="105" y2="110" class="line" />
+  <text x="115" y="115" class="highlight-folder">[Dossier] content/</text>
+  <text x="340" y="115" class="desc">← Vos pages et articles (là où vous écrivez)</text>
+
+  <line x1="75" y1="155" x2="105" y2="155" class="line" />
+  <text x="115" y="160" class="folder">[Dossier] themes/</text>
+  <text x="340" y="160" class="desc">← L'apparence graphique et la mise en page</text>
+
+  <line x1="75" y1="200" x2="105" y2="200" class="line" />
+  <text x="115" y="205" class="folder">[Dossier] static/</text>
+  <text x="340" y="205" class="desc">← Vos images, logos et documents PDF</text>
+
+  <line x1="75" y1="245" x2="105" y2="245" class="line" />
+  <text x="115" y="250" class="file">[Fichier] hugo.toml</text>
+  <text x="340" y="250" class="desc">← Les réglages généraux (titre, menus, langue)</text>
+
+  <line x1="75" y1="295" x2="105" y2="295" class="line" />
+  <text x="115" y="300" class="gen-folder">[Dossier] public/</text>
+  <text x="340" y="300" class="desc">← Le site final généré par Hugo (pour Internet)</text>
+</svg>
