@@ -32,7 +32,7 @@ echo "Génération de $SCRIPT_DIR/$OUTPUT_PDF via Pandoc + WeasyPrint..."
 
 pandoc -f markdown "${INPUT_FILES[@]}" -o "$OUTPUT_PDF" \
   --pdf-engine=weasyprint \
-  --highlight-style=pygments \
+  --syntax-highlighting=pygments \
   --css "$CSS_FILE" \
   --standalone \
   --metadata title="Guide de publication – Sierre Lions" \
