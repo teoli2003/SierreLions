@@ -1,6 +1,6 @@
 ## Gérer les équipes (`data/teams.yaml`)
 
-Ce guide explique comment ajouter, modifier ou supprimer une équipe dans le site **Sierre Lions** à partir de `data/teams.yaml` et des fichiers associés dans `/content/equipes/` et `/static/images/`.
+Cette section explique comment ajouter, modifier ou supprimer une équipe dans le site **Sierre Lions** à partir de `data/teams.yaml` et des fichiers associés dans `/content/equipes/` et `/static/images/`.
 
 ### Ajouter ou modifier une équipe
 

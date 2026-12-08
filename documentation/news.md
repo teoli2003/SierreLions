@@ -1,6 +1,6 @@
 ## Ajouter une nouvelle actualité (`data/news.yaml`)
 
-Ce guide explique comment publier une nouvelle actualité dans le dépôt `teoli2003/SierreLions` en modifiant le fichier `news.yaml` conformément au schéma `news.schema.json`.
+Dans cette section nous allons voir comment publier une nouvelle actualité dans le dépôt `teoli2003/SierreLions` en modifiant le fichier `news.yaml` conformément au schéma `news.schema.json`.
 
 ### Structure d'une entrée dans `data/news.yaml`
 

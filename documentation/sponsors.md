@@ -1,6 +1,6 @@
 ## Gérer les sponsors et partenaires (`data/sponsors.yaml`)
 
-Ce guide explique comment ajouter, retirer ou classer les partenaires et sponsors dans le dépôt `teoli2003/SierreLions` en modifiant le fichier `data/sponsors.yaml` conformément au schéma `schemas/sponsors.schema.json`.
+Dans cette section, nous allons voir comment ajouter, retirer ou classer les partenaires et sponsors dans le dépôt `teoli2003/SierreLions` en modifiant le fichier `data/sponsors.yaml` conformément au schéma `schemas/sponsors.schema.json`.
 
 ### Structure d'une entrée dans `data/sponsors.yaml`
 

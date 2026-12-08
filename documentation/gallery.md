@@ -1,6 +1,6 @@
 ## Gestion de la galerie photos
 
-Ce guide explique comment ajouter ou retirer des photos dans la galerie du site **Sierre Lions**.
+Cette section explique comment ajouter ou retirer des photos dans la galerie du site **Sierre Lions**.
 
 Toutes les images de la galerie sont centralisées dans le répertoire `assets/images/galerie/`. Lors de la génération du site, **Hugo** redimensionne et optimise automatiquement chaque photo aux formats d'affichage et de vignettes adaptés.
 

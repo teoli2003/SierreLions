@@ -1,6 +1,12 @@
 ## Introduction à la maintenance de Sierre Lions
 
-Bienvenue dans cette documentation ! Ce guide a été conçu pour vous accompagner pas à pas dans la compréhension et la gestion de `www.sierrelions.ch`. Que vous souhaitiez simplement modifier un texte ou comprendre ce qui se passe « sous le capot » lorsque vous cliquez sur un bouton, ce document pose les bases nécessaires. Nous allons explorer ensemble comment fonctionne Internet, comment un outil comme **Hugo** fabrique vos pages web, et comment **Git** et **GitHub** permettent de sauvegarder et de publier automatiquement votre travail en ligne. Aucune connaissance technique préalable n'est requise : tout est expliqué avec des métaphores du quotidien.
+**Bienvenue dans cette documentation !**
+
+Ce guide a été conçu pour vous accompagner pas à pas dans la compréhension et la gestion de `www.sierrelions.ch`.
+
+Que vous souhaitiez simplement modifier un texte ou comprendre ce qui se passe « sous le capot » lorsque vous cliquez sur un bouton, ce document pose les bases nécessaires. Nous allons explorer ensemble comment fonctionne Internet, comment un outil comme **Hugo** fabrique vos pages web, et comment **Git** et **GitHub** permettent de sauvegarder et de publier automatiquement votre travail en ligne.
+
+Aucune connaissance technique préalable n'est requise : tout est expliqué avec des métaphores du quotidien.
 
 ## Comment fonctionne un site web ?
 
