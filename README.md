@@ -31,8 +31,10 @@ Le site est généré et hosté sur GitHub et public sous `https://www.sierrelio
 ## Structure
 
 - `assets/` : image et autres assets utilisés pour générer le site (principalement les images de la galerie )
-- `content/` : contenus des pages en Markdown + front matter.
-- `data/` : les données (sponsors, news, teams).
+- `content/` : contenus des pages en Markdown + FrontMatter.
+- `content/equipes/`: contenus des pages d'équipes (en Markdown + FrontMatter)
+- `data/` : les données (sponsors, news, teams) en YAML.
+- `documentation/`: fichier pour générar la documentation
 - `layouts/` : HTML/templates Hugo.
 - `layouts/partials/` : éléments réutilisés (header/footer/cards/...).
 - `scripts/`: scripts utilisés par les workflows pour valider les fichiers yaml et pour obtenir des informations de SSH

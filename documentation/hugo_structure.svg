@@ -1,43 +1,114 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="100%" height="100%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 680" width="100%" height="100%">
   <defs>
     <style>
-      .bg { fill: #f8fafc; rx: 12; }
-      .tree-box { fill: #ffffff; stroke: #cbd5e1; stroke-width: 2; rx: 10; }
-      .folder { font-family: monospace; font-size: 16px; font-weight: bold; fill: #0f172a; }
-      .file { font-family: monospace; font-size: 15px; fill: #334155; }
-      .highlight-folder { font-family: monospace; font-size: 16px; font-weight: bold; fill: #2563eb; }
-      .gen-folder { font-family: monospace; font-size: 16px; font-weight: bold; fill: #16a34a; }
-      .desc { font-family: system-ui, -apple-system, sans-serif; font-size: 14px; fill: #475569; }
-      .desc-bold { font-family: system-ui, -apple-system, sans-serif; font-size: 14px; font-weight: bold; fill: #1e293b; }
-      .line { stroke: #94a3b8; stroke-width: 1.5; fill: none; }
+      .bg-panel { fill: #f4f7f9; }
+      .tree-line { stroke: #94a3b8; stroke-width: 1.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace; }
+
+      .root-label { fill: #0f172a; font-size: 17px; font-weight: 700; }
+      .root-path  { fill: #0f172a; font-size: 17px; font-weight: 700; }
+      .root-desc  { fill: #0f172a; font-size: 15.5px; font-weight: 700; }
+
+      .kind-text  { fill: #475569; font-size: 15.5px; font-weight: 500; }
+      .desc-text  { fill: #334155; font-size: 15px; font-weight: 400; }
+
+      .path-normal { fill: #0f172a; font-size: 15.5px; font-weight: 700; }
     </style>
   </defs>
 
-  <rect width="800" height="360" class="bg" />
-  <rect x="30" y="25" width="740" height="310" class="tree-box" />
+  
+  <rect x="0" y="0" width="1160" height="680" rx="16" ry="16" class="bg-panel" />
 
-  <text x="60" y="65" class="folder">[Dossier] mon-site-web/</text>
-  <text x="340" y="65" class="desc-bold">← Le dossier principal de votre projet</text>
+  
+  <text x="44" y="54" class="sans root-label">[Dossier]</text>
+  <text x="131" y="54" class="mono root-path">SierreLions/</text>
+  <text x="406" y="54" class="sans root-desc">← Le dossier principal de votre projet</text>
 
-  <line x1="75" y1="75" x2="75" y2="295" class="line" />
+  
+  <line x1="68" y1="72" x2="68" y2="606" class="tree-line" />
 
-  <line x1="75" y1="110" x2="105" y2="110" class="line" />
-  <text x="115" y="115" class="highlight-folder">[Dossier] content/</text>
-  <text x="340" y="115" class="desc">← Vos pages et articles (là où vous écrivez)</text>
+  
+  <line x1="100" y1="106" x2="100" y2="144" class="tree-line" />
 
-  <line x1="75" y1="155" x2="105" y2="155" class="line" />
-  <text x="115" y="160" class="folder">[Dossier] themes/</text>
-  <text x="340" y="160" class="desc">← L'apparence graphique et la mise en page</text>
+  
+  <line x1="100" y1="222" x2="100" y2="260" class="tree-line" />
 
-  <line x1="75" y1="200" x2="105" y2="200" class="line" />
-  <text x="115" y="205" class="folder">[Dossier] static/</text>
-  <text x="340" y="205" class="desc">← Vos images, logos et documents PDF</text>
+  
+  <line x1="100" y1="376" x2="100" y2="414" class="tree-line" />
 
-  <line x1="75" y1="245" x2="105" y2="245" class="line" />
-  <text x="115" y="250" class="file">[Fichier] hugo.toml</text>
-  <text x="340" y="250" class="desc">← Les réglages généraux (titre, menus, langue)</text>
+  
+  <line x1="100" y1="492" x2="100" y2="568" class="tree-line" />
 
-  <line x1="75" y1="295" x2="105" y2="295" class="line" />
-  <text x="115" y="300" class="gen-folder">[Dossier] public/</text>
-  <text x="340" y="300" class="desc">← Le site final généré par Hugo (pour Internet)</text>
+  
+  <line x1="68" y1="100" x2="100" y2="100" class="tree-line" />
+  <text x="110" y="106" class="mono path-normal">.github/</text>
+
+  
+  <line x1="100" y1="144" x2="132" y2="144" class="tree-line" />
+  <text x="142" y="150" class="mono path-normal">workflows/</text>
+  <text x="406" y="150" class="sans desc-text">← Configuration de l'automation de GitHub</text>
+
+  
+  <line x1="68" y1="182" x2="100" y2="182" class="tree-line" />
+  <text x="110" y="188" class="mono path-normal">assets/</text>
+  <text x="406" y="188" class="sans desc-text">← Image et autres assets utilisés pour générer le site (principalement les images de la galerie)</text>
+
+  
+  <line x1="68" y1="220" x2="100" y2="220" class="tree-line" />
+  <text x="110" y="226" class="mono path-normal">content/</text>
+  <text x="406" y="226" class="sans desc-text">← Contenus des pages en Markdown</text>
+
+  
+  <line x1="100" y1="260" x2="132" y2="260" class="tree-line" />
+  <text x="142" y="266" class="mono path-normal">equipes/</text>
+  <text x="406" y="266" class="sans desc-text">← Contenus des pages d'équipes (en Markdown)</text>
+
+  
+  <line x1="68" y1="298" x2="100" y2="298" class="tree-line" />
+  <text x="110" y="304" class="mono path-normal">data/</text>
+  <text x="406" y="304" class="sans desc-text">← Données (sponsors, news, teams) en YAML</text>
+
+  
+  <line x1="68" y1="336" x2="100" y2="336" class="tree-line" />
+  <text x="110" y="342" class="mono path-normal">documentation/</text>
+  <text x="406" y="342" class="sans desc-text">← Fichier pour générer la documentation</text>
+
+  
+  <line x1="68" y1="374" x2="100" y2="374" class="tree-line" />
+  <text x="110" y="380" class="mono path-normal">layouts/</text>
+  <text x="406" y="380" class="sans desc-text">← HTML/templates Hugo</text>
+
+  
+  <line x1="100" y1="414" x2="132" y2="414" class="tree-line" />
+  <text x="142" y="420" class="mono path-normal">partials/</text>
+  <text x="406" y="420" class="sans desc-text">← Éléments réutilisés (header/footer/cards/...)</text>
+
+  
+  <line x1="68" y1="452" x2="100" y2="452" class="tree-line" />
+  <text x="110" y="458" class="mono path-normal">scripts/</text>
+  <text x="406" y="458" class="sans desc-text">← Scripts utilisés par les workflows pour valider les fichiers yaml et pour obtenir des informations de SSH</text>
+
+  
+  <line x1="68" y1="490" x2="100" y2="490" class="tree-line" />
+  <text x="110" y="496" class="mono path-normal">static/</text>
+  <text x="406" y="496" class="sans desc-text">← Fichiers directement ajoutés au site sans modification</text>
+
+  
+  <line x1="100" y1="530" x2="132" y2="530" class="tree-line" />
+  <text x="142" y="536" class="sans kind-text">[Fichier]</text>
+  <text x="224" y="536" class="mono path-normal">css/style.css</text>
+  <text x="406" y="536" class="sans desc-text">← Feuille CSS unique</text>
+
+  
+  <line x1="100" y1="568" x2="132" y2="568" class="tree-line" />
+  <text x="142" y="574" class="mono path-normal">images/</text>
+  <text x="406" y="574" class="sans desc-text">← Logo et photos</text>
+
+  
+  <line x1="68" y1="606" x2="100" y2="606" class="tree-line" />
+  <text x="110" y="612" class="sans kind-text">[Fichier]</text>
+  <text x="192" y="612" class="mono path-normal">hugo.toml</text>
+  <text x="406" y="612" class="sans desc-text">← Fichiers de configuration pour le générateur de fichiers statique Hugo</text>
 </svg>
