@@ -33,9 +33,9 @@
     {{- end -}}
     {{- $summary := "" -}}
     {{- if eq $venue "extérieur" -}}
-      {{- $summary = printf "%s – %s (%s)" $opponent $team -}}
+      {{- $summary = printf "%s – %s" $opponent $team -}}
     {{- else -}}
-      {{- $summary = printf "%s – %s (%s)" $team $opponent -}}
+      {{- $summary = printf "%s – %s" $team $opponent -}}
     {{- end -}}
     {{- $description := $kind -}}
 
