@@ -1,6 +1,8 @@
 {{- $crlf := .crlf -}}
 {{- $team := .team -}}
 {{- $now := .now -}}
+{{- /* Durée affichée d'un match horaire dans le calendrier (en minutes). */ -}}
+{{- $durationMinutes := 120 -}}
 {{- range .results -}}
   {{- $dateString := strings.TrimSpace (printf "%v" (.date | default "")) -}}
   {{- $opponent := strings.TrimSuffix " 1" (.opponent | default "Adversaire à définir") -}}
@@ -12,17 +14,29 @@
   {{- $summary = replace $summary "\\" "\\\\" | replaceRE "," "\\," | replaceRE ";" "\\;" -}}
   {{- $description := replace $kind "\\" "\\\\" | replaceRE "," "\\," | replaceRE ";" "\\;" -}}
   {{- $venue = replace $venue "\\" "\\\\" | replaceRE "," "\\," | replaceRE ";" "\\;" -}}
-  {{- if gt (len (findRE `^[0-9]{2}\.[0-9]{2}\.[0-9]{4}$` $dateString)) 0 -}}
+  {{- /* Valeurs par défaut (date absente ou illisible) : journée entière, aujourd'hui. */ -}}
+  {{- $start := time.Format "20060102" $now -}}
+  {{- $dtstart := printf "DTSTART;VALUE=DATE:%s" $start -}}
+  {{- $dtend := printf "DTEND;VALUE=DATE:%s" (time.Format "20060102" ($now.AddDate 0 0 1)) -}}
+  {{- /* « JJ.MM.AAAA » ou « JJ.MM.AAAA HH:MM » */ -}}
+  {{- if gt (len (findRE `^[0-9]{2}\.[0-9]{2}\.[0-9]{4}( [0-9]{2}:[0-9]{2})?$` $dateString)) 0 -}}
     {{- $day := substr $dateString 0 2 -}}{{- $month := substr $dateString 3 2 -}}{{- $year := substr $dateString 6 4 -}}
-    {{- $date := time.AsTime (printf "%s-%s-%sT00:00:00" $year $month $day) "Europe/Zurich" -}}
-    {{- $start := time.Format "20060102" $date -}}{{- $end := time.Format "20060102" ($date.AddDate 0 0 1) -}}
-    {{- $uidPart := .gameNr | default (printf "%s-%s" $start $opponent) -}}
-    {{- $uid := printf "%s-%v@sierre-lions.ch" $team $uidPart | urlize -}}
-    {{- printf "BEGIN:VEVENT%sUID:%s%sDTSTAMP:%s%sDTSTART;VALUE=DATE:%s%sDTEND;VALUE=DATE:%s%sSUMMARY:%s%sDESCRIPTION:%s%sLOCATION:%s%sSTATUS:CONFIRMED%sEND:VEVENT%s" $crlf $uid $crlf $.stamp $crlf $start $crlf $end $crlf $summary $crlf $description $crlf $venue $crlf $crlf $crlf -}}
-  {{- else -}}
-    {{- $start := time.Format "20060102" $now -}}{{- $end := time.Format "20060102" ($now.AddDate 0 0 1) -}}
-    {{- $uidPart := .gameNr | default (printf "%s-%s" $start $opponent) -}}
-    {{- $uid := printf "%s-%v@sierre-lions.ch" $team $uidPart | urlize -}}
-    {{- printf "BEGIN:VEVENT%sUID:%s%sDTSTAMP:%s%sDTSTART;VALUE=DATE:%s%sDTEND;VALUE=DATE:%s%sSUMMARY:%s%sDESCRIPTION:%s%sLOCATION:%s%sSTATUS:CONFIRMED%sEND:VEVENT%s" $crlf $uid $crlf $.stamp $crlf $start $crlf $end $crlf $summary $crlf $description $crlf $venue $crlf $crlf $crlf -}}
+    {{- if gt (len (findRE `^[0-9]{2}\.[0-9]{2}\.[0-9]{4} [0-9]{2}:[0-9]{2}$` $dateString)) 0 -}}
+      {{- /* Avec heure : heure locale suisse, convertie en UTC (aucun VTIMEZONE nécessaire). */ -}}
+      {{- $hour := substr $dateString 11 2 -}}{{- $minute := substr $dateString 14 2 -}}
+      {{- $date := time.AsTime (printf "%s-%s-%sT%s:%s:00" $year $month $day $hour $minute) "Europe/Zurich" -}}
+      {{- $start = time.Format "20060102" $date -}}
+      {{- $dtstart = printf "DTSTART:%s" (time.Format "20060102T150405Z" $date.UTC) -}}
+      {{- $dtend = printf "DTEND:%s" (time.Format "20060102T150405Z" ($date.Add (time.Duration "minute" $durationMinutes)).UTC) -}}
+    {{- else -}}
+      {{- /* Sans heure : événement sur la journée entière (comportement d'origine). */ -}}
+      {{- $date := time.AsTime (printf "%s-%s-%sT00:00:00" $year $month $day) "Europe/Zurich" -}}
+      {{- $start = time.Format "20060102" $date -}}
+      {{- $dtstart = printf "DTSTART;VALUE=DATE:%s" $start -}}
+      {{- $dtend = printf "DTEND;VALUE=DATE:%s" (time.Format "20060102" ($date.AddDate 0 0 1)) -}}
+    {{- end -}}
   {{- end -}}
+  {{- $uidPart := .gameNr | default (printf "%s-%s" $start $opponent) -}}
+  {{- $uid := printf "%s-%v@sierre-lions.ch" $team $uidPart | urlize -}}
+  {{- printf "BEGIN:VEVENT%sUID:%s%sDTSTAMP:%s%s%s%s%s%sSUMMARY:%s%sDESCRIPTION:%s%sLOCATION:%s%sSTATUS:CONFIRMED%sEND:VEVENT%s" $crlf $uid $crlf $.stamp $crlf $dtstart $crlf $dtend $crlf $summary $crlf $description $crlf $venue $crlf $crlf $crlf -}}
 {{- end -}}
