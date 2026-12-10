@@ -18,7 +18,9 @@
     {{ $mdFixtures = . }}
   {{ end }}
 
-  {{- range $yamlFixtures -}}
+  {{ $allFixtures := append $yamlFixtures $mdFixtures }}
+
+  {{- range $allFixtures -}}
     {{- $dateString := strings.TrimSpace (printf "%v" (.date | default "")) -}}
     {{- $rawOpponent := .opponent | default "Adversaire à définir" -}}
     {{- $opponent := strings.TrimSuffix " 1" $rawOpponent -}}
