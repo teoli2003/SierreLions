@@ -98,10 +98,12 @@
     {{- $kind = "Coupe" -}}
   {{- end -}}
   {{- $score := .score | default "Score non renseigné" -}}
+
+  {{- $summary := "" -}}
   {{- if eq $venue "extérieur" -}}
-    {{- $summary := printf "%s – %s (%s)" $opponent $team $score -}}
+    {{- $summary = printf "%s – %s (%s)" $opponent $team $score -}}
   {{- else -}}
-    {{- $summary := printf "%s – %s (%s)" $team $opponent $score -}}
+    {{- $summary = printf "%s – %s (%s)" $team $opponent $score -}}
   {{- end -}}
   {{- $description := $kind -}}
 
