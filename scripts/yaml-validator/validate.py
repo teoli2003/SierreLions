@@ -15,7 +15,8 @@ VALIDATIONS: list[tuple[str, str]] = [
     ("data/news.yaml", "schemas/news.schema.json"),
     ("data/sponsors.yaml", "schemas/sponsors.schema.json"),
     ("data/teams.yaml", "schemas/teams.schema.json"),
-    ("data/teamsData/*.yaml", "schemas/teamSSH.schema.json")
+    ("data/teamsData/*.yaml", "schemas/teamSSH.schema.json"),
+    ("content/equipes/*.md", "schemas/team-page.schema.json")
 ]
 
 _GLOB_CHARS = frozenset("*?[")

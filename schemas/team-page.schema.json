@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Page d'équipe (front-matter)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["title", "description", "layout", "outputs"],
+  "properties": {
+    "title": { "$ref": "#/$defs/nonEmptyString" },
+    "description": { "$ref": "#/$defs/nonEmptyString" },
+    "layout": { "$ref": "#/$defs/nonEmptyString" },
+    "outputs": {
+      "description": "Formats de sortie ; HTML et ICS sont obligatoires.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/nonEmptyString" },
+      "uniqueItems": true,
+      "allOf": [
+        { "contains": { "const": "HTML" } },
+        { "contains": { "const": "ICS" } }
+      ]
+    },
+    "fixtures": {
+      "description": "Matchs à venir (facultatif).",
+      "type": "array",
+      "items": { "$ref": "#/$defs/fixture" }
+    },
+    "results": {
+      "description": "Matchs joués (facultatif).",
+      "type": "array",
+      "items": { "$ref": "#/$defs/result" }
+    }
+  },
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "date": {
+      "description": "Date au format JJ.MM.AAAA, suivie facultativement de l'heure (HH:MM).",
+      "type": "string",
+      "pattern": "^(0[1-9]|[12][0-9]|3[01])\\.(0[1-9]|1[0-2])\\.[0-9]{4}( ([01][0-9]|2[0-3]):[0-5][0-9])?$"
+    },
+    "venueType": {
+      "type": "string",
+      "enum": ["domicile", "extérieur"]
+    },
+    "matchType": {
+      "type": "string",
+      "enum": ["championship", "cup", "friendly"]
+    },
+    "fixture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["date", "opponent", "venue", "type", "gameNr"],
+      "properties": {
+        "date": { "$ref": "#/$defs/date" },
+        "opponent": { "$ref": "#/$defs/nonEmptyString" },
+        "venue": { "$ref": "#/$defs/nonEmptyString" },
+        "type": { "$ref": "#/$defs/matchType" },
+        "gameNr": { "$ref": "#/$defs/nonEmptyString" }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["date", "opponent", "venueType", "type", "score", "result", "gameNr"],
+      "properties": {
+        "date": { "$ref": "#/$defs/date" },
+        "opponent": { "$ref": "#/$defs/nonEmptyString" },
+        "venueType": { "$ref": "#/$defs/venueType" },
+        "type": { "$ref": "#/$defs/matchType" },
+        "score": {
+          "description": "Score avec tiret cadratin entouré d'espaces (ex. \"5 \u2014 4\"), suivi facultativement de \" (a. p.)\".",
+          "type": "string",
+          "pattern": "^[0-9]+ \u2014 [0-9]+( \\(a\\. p\\.\\))?$"
+        },
+        "result": {
+          "type": "string",
+          "enum": ["Victoire", "Défaite"]
+        },
+        "gameNr": { "$ref": "#/$defs/nonEmptyString" }
+      }
+    }
+  }
+}
