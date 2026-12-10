@@ -41,7 +41,9 @@
 
   {{ $yamlFixtures := slice }}
   {{ with .File }}
-    {{ with index $.Site.Data.teamsData .ContentBaseName }}
+    {{ $team := index $.Site.Data.teamsData .ContentBaseName }}
+    
+    {{ with index $team }}
       {{ $yamlFixtures = .fixtures }}
     {{ end }}
 
@@ -154,9 +156,20 @@
 
     <!-- RESULTATS -->
     {{ $pastResults := slice }}
-  
-    {{ $team := index $.Site.Data.teamsData .ContentBaseName }}
-    {{ range $team.results }}
+
+    {{ $yamlResults := slice }}
+    {{ with index $team }}
+      {{ $yamlResults = .results }}
+    {{ end }}
+
+    {{ $mdResults := slice }}
+      {{ with $.Params.results }}
+      {{ $mdResults = . }}
+    {{ end }}
+
+    {{ $allResults := append $yamlResults $mdResults }}
+
+    {{ range $allResults }}
       {{ if .date }}
         {{ $raw := strings.TrimSpace (printf "%v" .date) }}
         {{ $parts := split $raw " " }}
