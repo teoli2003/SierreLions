@@ -31,7 +31,12 @@
     {{- else if eq .type "cup" -}}
       {{- $kind = "Coupe" -}}
     {{- end -}}
-    {{- $summary := printf "%s – %s" $team $opponent -}}
+    {{- $summary := "" -}}
+    {{- if eq $venue "extérieur" -}}
+      {{- $summary = printf "%s – %s (%s)" $opponent $team -}}
+    {{- else -}}
+      {{- $summary = printf "%s – %s (%s)" $team $opponent -}}
+    {{- end -}}
     {{- $description := $kind -}}
 
     {{- $summary = replace $summary "\\" "\\\\" -}}
