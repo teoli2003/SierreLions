@@ -98,7 +98,11 @@
     {{- $kind = "Coupe" -}}
   {{- end -}}
   {{- $score := .score | default "Score non renseigné" -}}
-  {{- $summary := printf "%s – %s (%s)" $team $opponent $score -}}
+  {{- if eq $venue = "extérieur"}}
+    {{- $summary := printf "%s – %s (%s)" $opponent $team $score -}}
+  {{- else -}}
+    {{- $summary := printf "%s – %s (%s)" $team $opponent $score -}}
+  {{- end -}}
   {{- $description := $kind -}}
 
   {{- $summary = replace $summary "\\" "\\\\" -}}
