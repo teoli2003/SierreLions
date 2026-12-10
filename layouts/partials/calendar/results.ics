@@ -1,0 +1,28 @@
+{{- $crlf := .crlf -}}
+{{- $team := .team -}}
+{{- $now := .now -}}
+{{- range .results -}}
+  {{- $dateString := strings.TrimSpace (printf "%v" (.date | default "")) -}}
+  {{- $opponent := strings.TrimSuffix " 1" (.opponent | default "Adversaire à définir") -}}
+  {{- $venue := .venueType | default "Lieu non précisé" -}}
+  {{- $kind := "Amical" -}}
+  {{- if eq .type "championship" -}}{{- $kind = "Championnat" -}}{{- else if eq .type "cup" -}}{{- $kind = "Coupe" -}}{{- end -}}
+  {{- $score := .score | default "Score non renseigné" -}}
+  {{- $summary := cond (eq $venue "extérieur") (printf "%s – %s (%s)" $opponent $team $score) (printf "%s – %s (%s)" $team $opponent $score) -}}
+  {{- $summary = replace $summary "\\" "\\\\" | replaceRE "," "\\," | replaceRE ";" "\\;" -}}
+  {{- $description := replace $kind "\\" "\\\\" | replaceRE "," "\\," | replaceRE ";" "\\;" -}}
+  {{- $venue = replace $venue "\\" "\\\\" | replaceRE "," "\\," | replaceRE ";" "\\;" -}}
+  {{- if gt (len (findRE `^[0-9]{2}\.[0-9]{2}\.[0-9]{4}$` $dateString)) 0 -}}
+    {{- $day := substr $dateString 0 2 -}}{{- $month := substr $dateString 3 2 -}}{{- $year := substr $dateString 6 4 -}}
+    {{- $date := time.AsTime (printf "%s-%s-%sT00:00:00" $year $month $day) "Europe/Zurich" -}}
+    {{- $start := time.Format "20060102" $date -}}{{- $end := time.Format "20060102" ($date.AddDate 0 0 1) -}}
+    {{- $uidPart := .gameNr | default (printf "%s-%s" $start $opponent) -}}
+    {{- $uid := printf "%s-%v@sierre-lions.ch" $team $uidPart | urlize -}}
+    {{- printf "BEGIN:VEVENT%sUID:%s%sDTSTAMP:%s%sDTSTART;VALUE=DATE:%s%sDTEND;VALUE=DATE:%s%sSUMMARY:%s%sDESCRIPTION:%s%sLOCATION:%s%sSTATUS:CONFIRMED%sEND:VEVENT%s" $crlf $uid $crlf $.stamp $crlf $start $crlf $end $crlf $summary $crlf $description $crlf $venue $crlf $crlf $crlf -}}
+  {{- else -}}
+    {{- $start := time.Format "20060102" $now -}}{{- $end := time.Format "20060102" ($now.AddDate 0 0 1) -}}
+    {{- $uidPart := .gameNr | default (printf "%s-%s" $start $opponent) -}}
+    {{- $uid := printf "%s-%v@sierre-lions.ch" $team $uidPart | urlize -}}
+    {{- printf "BEGIN:VEVENT%sUID:%s%sDTSTAMP:%s%sDTSTART;VALUE=DATE:%s%sDTEND;VALUE=DATE:%s%sSUMMARY:%s%sDESCRIPTION:%s%sLOCATION:%s%sSTATUS:CONFIRMED%sEND:VEVENT%s" $crlf $uid $crlf $.stamp $crlf $start $crlf $end $crlf $summary $crlf $description $crlf $venue $crlf $crlf $crlf -}}
+  {{- end -}}
+{{- end -}}

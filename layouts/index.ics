@@ -1,75 +1,33 @@
 {{- $crlf := "\r\n" -}}
 {{- $now := now.UTC -}}
 {{- $stamp := time.Format "20060102T150405Z" $now -}}
-
-{{- printf "BEGIN:VCALENDAR%sVERSION:2.0%sPRODID:-//Sierre Lions//Calendrier Club//FR%sCALSCALE:GREGORIAN%sMETHOD:PUBLISH%sREFRESH-INTERVAL;VALUE=DURATION:PT1H%sX-WR-CALNAME:Sierre Lions - Toutes les équipes%sX-WR-TIMEZONE:Europe/Zurich%s" $crlf $crlf $crlf $crlf $crlf $crlf $crlf $crlf -}}
-
-{{- range where site.RegularPages "Section" "equipes" -}}
-  {{- $page := . -}}
-  {{- $team := .Params.name | default .Params.teamName | default .Title -}}
-
-  {{- range $page.Params.fixtures -}}
-    {{- $dateString := .date -}}
-    {{- $day := substr $dateString 0 2 -}}
-    {{- $month := substr $dateString 3 2 -}}
-    {{- $year := substr $dateString 6 4 -}}
-    {{- $hour := substr $dateString 11 2 -}}
-    {{- $minute := substr $dateString 14 2 -}}
-    {{- $iso := printf "%s-%s-%sT%s:%s:00" $year $month $day $hour $minute -}}
-    {{- $date := time.AsTime $iso "Europe/Zurich" -}}
-    {{- $start := time.Format "20060102T150405Z" ($date.UTC) -}}
-
-    {{- $opponent := .opponent | default "Adversaire à définir" -}}
-    {{- $venue := .venue | default "Lieu à confirmer" -}}
-    {{- $kind := .type | default "Match" -}}
-    {{- $summary := printf "%s – %s" $team $opponent -}}
-    {{- $description := printf "%s | Équipe : %s | %s" $kind $team $opponent -}}
-    {{- $uid := printf "%s-%s-%s@sierre-lions.ch" $team $start $opponent | urlize -}}
-
-    {{- $summary = replace $summary "\\" "\\\\" -}}
-    {{- $summary = replace $summary "," "\\," -}}
-    {{- $summary = replace $summary ";" "\\;" -}}
-    {{- $description = replace $description "\\" "\\\\" -}}
-    {{- $description = replace $description "," "\\," -}}
-    {{- $description = replace $description ";" "\\;" -}}
-    {{- $venue = replace $venue "\\" "\\\\" -}}
-    {{- $venue = replace $venue "," "\\," -}}
-    {{- $venue = replace $venue ";" "\\;" -}}
-
-    {{- printf "BEGIN:VEVENT%sUID:%s%sDTSTAMP:%s%sDTSTART:%s%sSUMMARY:%s%sDESCRIPTION:%s%sLOCATION:%s%sSTATUS:CONFIRMED%sEND:VEVENT%s" $crlf $uid $crlf $stamp $crlf $start $crlf $summary $crlf $description $crlf $venue $crlf $crlf $crlf -}}
+{{- printf "BEGIN:VCALENDAR%sVERSION:2.0%sPRODID:-//Sierre Lions//Calendrier//FR%sCALSCALE:GREGORIAN%sMETHOD:PUBLISH%sX-WR-CALNAME:Sierre Lions – Toutes les équipes%sX-WR-TIMEZONE:Europe/Zurich%s" $crlf $crlf $crlf $crlf $crlf $crlf $crlf -}}
+{{- range site.Data.teams -}}
+  {{- $config := . -}}
+  {{- $team := strings.TrimSuffix " 1" ($config.teamName | default $config.title) -}}
+  {{- $page := false -}}
+  {{- range site.RegularPages -}}
+    {{- if and .File (eq .File.ContentBaseName $config.page) -}}
+      {{- $page = . -}}
+    {{- end -}}
   {{- end -}}
-
-  {{- range $page.Params.results -}}
-    {{- $dateString := .date -}}
-    {{- $dayNumber := substr $dateString 0 2 -}}
-    {{- $month := substr $dateString 3 2 -}}
-    {{- $year := substr $dateString 6 4 -}}
-    {{- $iso := printf "%s-%s-%sT00:00:00" $year $month $dayNumber -}}
-    {{- $date := time.AsTime $iso "Europe/Zurich" -}}
-    {{- $dateValue := time.Format "20060102" $date -}}
-
-    {{- $opponent := .opponent | default "Adversaire à définir" -}}
-    {{- $venue := .venueType | default "Lieu non précisé" -}}
-    {{- $kind := .type | default "Match" -}}
-    {{- $score := .score | default "Score non renseigné" -}}
-    {{- $result := .result | default "" -}}
-    {{- $summary := printf "%s – %s (%s)" $team $opponent $score -}}
-    {{- $description := printf "%s | Équipe : %s | %s | %s" $kind $team $venue $result -}}
-    {{- $uidPart := .gameNr | default (printf "%s-%s" $dateValue $opponent) -}}
-    {{- $uid := printf "%s-%v@sierre-lions.ch" $team $uidPart | urlize -}}
-
-    {{- $summary = replace $summary "\\" "\\\\" -}}
-    {{- $summary = replace $summary "," "\\," -}}
-    {{- $summary = replace $summary ";" "\\;" -}}
-    {{- $description = replace $description "\\" "\\\\" -}}
-    {{- $description = replace $description "," "\\," -}}
-    {{- $description = replace $description ";" "\\;" -}}
-    {{- $venue = replace $venue "\\" "\\\\" -}}
-    {{- $venue = replace $venue "," "\\," -}}
-    {{- $venue = replace $venue ";" "\\;" -}}
-
-    {{- printf "BEGIN:VEVENT%sUID:%s%sDTSTAMP:%s%sDTSTART;VALUE=DATE:%s%sSUMMARY:%s%sDESCRIPTION:%s%sLOCATION:%s%sSTATUS:CONFIRMED%sEND:VEVENT%s" $crlf $uid $crlf $stamp $crlf $dateValue $crlf $summary $crlf $description $crlf $venue $crlf $crlf $crlf -}}
+  {{- $yamlFixtures := slice -}}
+  {{- with index site.Data.teamsData $config.page -}}
+    {{- $yamlFixtures = .fixtures | default (slice) -}}
   {{- end -}}
+  {{- $yamlResults := slice -}}
+  {{- with index site.Data.teamsData $config.page -}}
+    {{- $yamlResults = .results | default (slice) -}}
+  {{- end -}}
+  {{- $mdFixtures := slice -}}
+  {{- $mdResults := slice -}}
+  {{- with $page -}}
+    {{- $mdFixtures = .Params.fixtures | default (slice) -}}
+    {{- $mdResults = .Params.results | default (slice) -}}
+  {{- end -}}
+  {{- $allFixtures := append $yamlFixtures $mdFixtures -}}
+  {{- $allResults := append $yamlResults $mdResults -}}
+  {{- partial "calendar/fixtures.ics" (dict "team" $team "fixtures" $allFixtures "now" $now "stamp" $stamp "crlf" $crlf) -}}
+  {{- partial "calendar/results.ics" (dict "team" $team "results" $allResults "now" $now "stamp" $stamp "crlf" $crlf) -}}
 {{- end -}}
-
 {{- printf "END:VCALENDAR%s" $crlf -}}
