@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Format pour les données des équipes téléchargées depuis SSH: topscorers, classement, calendrier et résultats",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "topScorers": {
+      "description": "Meilleurs compteurs de l'équipe.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/topScorer" }
+    },
+    "standings": {
+      "description": "Classement du championnat.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/standing" }
+    },
+    "fixtures": {
+      "description": "Matchs à venir.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/fixture" }
+    },
+    "results": {
+      "description": "Matchs joués.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/result" }
+    }
+  },
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "integerString": {
+      "description": "Entier naturel, écrit sous forme de chaîne (ex. \"13\").",
+      "type": "string",
+      "pattern": "^[0-9]+$"
+    },
+    "dateTime": {
+      "description": "Date et heure au format JJ.MM.AAAA HH:MM.",
+      "type": "string",
+      "pattern": "^(0[1-9]|[12][0-9]|3[01])\\.(0[1-9]|1[0-2])\\.[0-9]{4}( ([01][0-9]|2[0-3]):[0-5][0-9])?$"
+    },
+    "gameNr": {
+      "description": "Numéro de match.",
+      "$ref": "#/$defs/integerString"
+    },
+    "venueType": {
+      "type": "string",
+      "enum": ["domicile", "extérieur"]
+    },
+    "matchType": {
+      "type": "string",
+      "enum": ["championship", "cup", "friendly"]
+    },
+    "topScorer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "games", "goals", "assists", "points"],
+      "properties": {
+        "name": { "$ref": "#/$defs/nonEmptyString" },
+        "games": { "$ref": "#/$defs/integerString" },
+        "goals": { "$ref": "#/$defs/integerString" },
+        "assists": { "$ref": "#/$defs/integerString" },
+        "points": { "$ref": "#/$defs/integerString" }
+      }
+    },
+    "standing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["position", "team", "games", "goalAvg", "points"],
+      "properties": {
+        "position": { "$ref": "#/$defs/integerString" },
+        "team": { "$ref": "#/$defs/nonEmptyString" },
+        "games": { "$ref": "#/$defs/integerString" },
+        "goalAvg": {
+          "description": "Buts marqués-buts encaissés (ex. \"119-47\").",
+          "type": "string",
+          "pattern": "^[0-9]+-[0-9]+$"
+        },
+        "points": { "$ref": "#/$defs/integerString" }
+      }
+    },
+    "fixture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["date", "opponent", "venue", "venueType", "type", "gameNr"],
+      "properties": {
+        "date": { "$ref": "#/$defs/dateTime" },
+        "opponent": { "$ref": "#/$defs/nonEmptyString" },
+        "venue": { "$ref": "#/$defs/nonEmptyString" },
+        "venueType": { "$ref": "#/$defs/venueType" },
+        "type": { "$ref": "#/$defs/matchType" },
+        "gameNr": { "$ref": "#/$defs/gameNr" }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["date", "opponent", "venueType", "type", "score", "result", "gameNr"],
+      "properties": {
+        "date": { "$ref": "#/$defs/dateTime" },
+        "opponent": { "$ref": "#/$defs/nonEmptyString" },
+        "venueType": { "$ref": "#/$defs/venueType" },
+        "type": { "$ref": "#/$defs/matchType" },
+        "score": {
+          "description": "Score avec tiret cadratin entouré d'espaces (ex. \"5 \u2014 4\").",
+          "type": "string",
+          "pattern": "^[0-9]+ \u2014 [0-9]+( \\(a\\. p\\.\\))*$"
+        },
+        "result": {
+          "type": "string",
+          "enum": ["Victoire", "Défaite"]
+        },
+        "gameNr": { "$ref": "#/$defs/gameNr" }
+      }
+    }
+  }
+}
