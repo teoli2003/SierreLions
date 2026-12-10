@@ -3,7 +3,7 @@
 cd "$(dirname "$0")" || exit 1   # les chemins relatifs supposent d'être dans scripts/
 
 TEAMS_FILE="${1:-../data/teams.yaml}"
-OUT_DIR="../content/equipes"
+OUT_DIR="../data/teams"
 
 ORANGE=$'\033[38;5;208m'
 YELLOW=$'\033[33m'
@@ -35,7 +35,7 @@ PY
 
 while IFS='|' read -r page team league cup clubs; do
     [ -z "$page" ] && continue
-    out="$OUT_DIR/$page.md"
+    out="$OUT_DIR/$page.yaml"
 
     # fixtures/results : --league <league> [<cup>]
     league_args=("$league")

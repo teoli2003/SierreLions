@@ -487,50 +487,70 @@ def reindent(item_lines, base, eol):
 def plan_update(path):
     """
     Lit et VALIDE le fichier cible (sans rien écrire). Retourne un « plan » (dictionnaire)
-    utilisé ensuite par apply_update. Sort en erreur (code 1, fichier intact) si :
-      - le fichier est introuvable, illisible ou n'est pas de l'UTF-8 ;
-      - il ne commence pas par une ligne « --- » (pas d'en-tête YAML), ou l'en-tête n'est
-        pas refermé par « --- » / « ... » ;
-      - la clé « results » apparaît plusieurs fois, a une valeur en ligne non gérée, ou
-        contient autre chose qu'une liste d'entrées « - clé: valeur ».
+    utilisé ensuite par apply_update. Deux sortes de fichiers cibles, selon l'extension :
+      - « .yaml » / « .yml » : YAML PUR. Le fichier peut ne pas exister (il sera créé). La zone
+        traitée est le premier document : du début du fichier (après une éventuelle ligne « --- »)
+        jusqu'à la prochaine ligne « --- » ou « ... », sinon jusqu'à la fin du fichier.
+      - tout autre fichier (« .md », ...) : Markdown à en-tête YAML (« front matter ») ; il doit
+        exister et commencer par une ligne « --- », l'en-tête étant refermé par « --- » ou « ... ».
+    Sort en erreur (code 1, fichier intact) si :
+      - le fichier est illisible ou n'est pas de l'UTF-8, ou (hors YAML pur) est introuvable ;
+      - (hors YAML pur) il n'a pas d'en-tête YAML valide ;
+      - la clé KEY apparaît plusieurs fois dans la zone, ou a une valeur en ligne non gérée.
     Appelé AVANT le téléchargement pour échouer vite, sans requête inutile.
     """
+    pure = path.lower().endswith((".yaml", ".yml"))   # YAML pur ; sinon Markdown à en-tête
+    created = False
     try:
         with open(path, "rb") as f:
             raw = f.read()
+    except FileNotFoundError:
+        if not pure:
+            die(f"{path} : fichier introuvable. Avec -o, un fichier Markdown doit exister et avoir "
+                f"un en-tête YAML (seul un fichier .yaml/.yml peut être créé).")
+        raw, created = b"", True                      # YAML pur inexistant : il sera créé
     except OSError as e:
-        die(f"{path} : impossible de lire le fichier ({e.strerror or e}). "
-            f"Avec -o, il doit exister et avoir un en-tête YAML.")
+        die(f"{path} : impossible de lire le fichier ({e.strerror or e}).")
     try:
         text = raw.decode("utf-8")
     except UnicodeDecodeError:
         die(f"{path} : le fichier n'est pas de l'UTF-8. Fichier non modifié.")
-
+ 
     bom = text.startswith("\ufeff")   # marque d'ordre des octets : à restituer telle quelle
     if bom:
         text = text[1:]
-
+ 
     # Découpe en lignes EN CONSERVANT leur fin de ligne (\n, \r\n ou \r) : ''.join(lines) redonne
     # exactement le texte d'origine. (str.splitlines() couperait aussi sur d'autres séparateurs.)
     lines = re.findall(r"[^\r\n]*(?:\r\n|\n|\r)|[^\r\n]+", text)
     strip_eol = lambda l: l.rstrip("\r\n")
-
-    if not lines or not FM_OPEN.match(strip_eol(lines[0])):
-        die(f"{path} : pas d'en-tête YAML (la 1re ligne doit être « --- »). Fichier non modifié.")
-    close = next((i for i in range(1, len(lines)) if FM_CLOSE.match(strip_eol(lines[i]))), None)
-    if close is None:
-        die(f"{path} : en-tête YAML non refermé (ligne « --- » ou « ... » manquante). "
-            f"Fichier non modifié.")
-
-    # Fin de ligne du fichier, réutilisée pour les lignes écrites.
-    first = lines[0]
-    eol = "\r\n" if first.endswith("\r\n") else "\r" if first.endswith("\r") else "\n"
-
-    # Recherche de la clé « results » (colonne 0) dans l'en-tête uniquement.
-    hits = [(i, KEY_RE.match(strip_eol(lines[i]))) for i in range(1, close)]
+ 
+    # Fin de ligne du fichier (la 1re rencontrée), réutilisée pour les lignes écrites ;
+    # « \n » si le fichier est vide ou tient sur une ligne sans retour à la ligne.
+    m = re.search(r"\r\n|\n|\r", text)
+    eol = m.group() if m else "\n"
+ 
+    if pure:
+        # YAML pur : zone = premier document. Une ligne « --- » en tête (début de document) est
+        # sautée ; la zone s'arrête à la prochaine ligne « --- » / « ... », ou à la fin du fichier.
+        start = 1 if lines and FM_OPEN.match(strip_eol(lines[0])) else 0
+        close = next((i for i in range(start, len(lines)) if FM_CLOSE.match(strip_eol(lines[i]))),
+                     len(lines))
+    else:
+        if not lines or not FM_OPEN.match(strip_eol(lines[0])):
+            die(f"{path} : pas d'en-tête YAML (la 1re ligne doit être « --- »). Fichier non modifié.")
+        start = 1
+        close = next((i for i in range(1, len(lines)) if FM_CLOSE.match(strip_eol(lines[i]))), None)
+        if close is None:
+            die(f"{path} : en-tête YAML non refermé (ligne « --- » ou « ... » manquante). "
+                f"Fichier non modifié.")
+ 
+    # Recherche de la clé KEY (colonne 0) dans la zone uniquement.
+    zone = "le fichier" if pure else "l'en-tête"
+    hits = [(i, KEY_RE.match(strip_eol(lines[i]))) for i in range(start, close)]
     hits = [(i, m) for i, m in hits if m]
     if len(hits) > 1:
-        die(f"{path} : la clé « {KEY} » apparaît {len(hits)} fois dans l'en-tête. "
+        die(f"{path} : la clé « {KEY} » apparaît {len(hits)} fois dans {zone}. "
             f"Fichier non modifié.")
     key_idx, key_match, comment, kept, replaced = None, None, None, [], 0
     if hits:
@@ -541,17 +561,17 @@ def plan_update(path):
                 f"({key_match.group('rest').strip()!r}) ; supprimez-la ou mettez la liste "
                 f"sur les lignes suivantes. Fichier non modifié.")
         comment = rest.group("comment")
-
+ 
         # Anciennes entrées : celles dont le type n'est PAS cup/championship sont conservées
         # (une entrée sans type l'est aussi : dans le doute on ne supprime rien).
         end = block_end(lines, key_idx, close)
         items = parse_items(lines[key_idx + 1:end + 1], path)
         kept = [it for it in items if norm(it["fields"].get("type", "")) not in MANAGED_TYPES]
         replaced = len(items) - len(kept)
-
+ 
     return {"path": path, "bom": bom, "lines": lines, "close": close, "eol": eol,
             "key_idx": key_idx, "key_match": key_match, "comment": comment,
-            "kept": kept, "replaced": replaced}
+            "kept": kept, "replaced": replaced, "pure": pure, "created": created}
 
 
 def block_end(lines, key_idx, close):
@@ -576,20 +596,23 @@ def block_end(lines, key_idx, close):
 
 def apply_update(plan, rows):
     """
-    Écrit dans le fichier l'entrée « results » : nouvelles entrées (rows) + anciennes entrées
-    conservées, le tout trié du plus récent au plus ancien. Une ancienne entrée conservée est écartée si une
-    nouvelle entrée a le même numéro de match (gameNr) ou, à défaut, le même JOUR, le même
-    adversaire et le même type (doublon, par exemple un « playoff » écrit lors d'une exécution
-    précédente).
+    Écrit dans la zone YAML du fichier (en-tête Markdown ou YAML pur) l'entrée KEY : nouvelles
+    entrées (rows) + anciennes entrées conservées (autres types que cup/championship), triées par
+    date (voir newest_first). Une ancienne entrée conservée est écartée si une nouvelle entrée a
+    le même numéro de match (gameNr) ou, à défaut, le même JOUR, le même adversaire et le même
+    type (doublon, par exemple un « playoff » écrit lors d'une exécution précédente).
     """
+    # SENS DU TRI : SEULE ligne qui diffère entre ssh_results.py et ssh_fixtures.py.
+    newest_first = True    # ssh_results.py : plus récent d'abord  |  ssh_fixtures.py : mettre False
+ 
     eol, lines, close = plan["eol"], plan["lines"], plan["close"]
-
+ 
     # Entrées à écrire : (clé de tri, lignes). Clé de tri : (0, date, rang) ; groupe 1 = date illisible.
     entries, order = [], 0
     for r in rows:
         entries.append(((0, r["dt"], order), [l + eol for l in row_lines(r)]))
         order += 1
-
+ 
     new_keys = {(r["dt"].date(), norm(r["opponent"]), norm(r["type"])) for r in rows}
     new_nrs = {r["gameNr"] for r in rows if r["gameNr"]}   # numéros de match des nouvelles entrées
     kept_n = 0
@@ -608,13 +631,12 @@ def apply_update(plan, rows):
         entries.append((key, reindent(it["lines"], it["indent"], eol)))
         order += 1
         kept_n += 1
-    # Ordre de ce script : du plus RÉCENT au plus ancien. sorted(..., reverse=True) est stable :
-    # à date égale, les nouvelles entrées restent avant les anciennes conservées. Les entrées à
-    # date illisible (groupe 1) sont placées en fin de liste, dans leur ordre d'origine.
-    dated = sorted((e for e in entries if e[0][0] == 0), key=lambda e: e[0][1], reverse=True)
+    # Tri stable : à date égale, les nouvelles entrées restent avant les anciennes conservées.
+    # Les entrées à date illisible (groupe 1) sont placées en fin de liste, dans leur ordre d'origine.
+    dated = sorted((e for e in entries if e[0][0] == 0), key=lambda e: e[0][1], reverse=newest_first)
     undated = [e for e in entries if e[0][0] == 1]
     entries = dated + undated
-
+ 
     # Ligne de clé : celle d'origine est conservée (guillemets éventuels, commentaire en fin de
     # ligne) ; seule la valeur change. « [] » seulement si la liste est entièrement vide.
     key_text = plan["key_match"].group("key") if plan["key_match"] else KEY
@@ -622,15 +644,21 @@ def apply_update(plan, rows):
     if plan["comment"]:
         head += "  " + plan["comment"]
     block = [head + eol] + [l for _, ls in entries for l in ls]
-
+ 
     if plan["key_idx"] is None:
-        lines[close:close] = block        # clé absente : ajoutée à la fin de l'en-tête
-        action = "ajoutée à la fin de l'en-tête (clé absente)"
+        # Clé absente : ajoutée à la fin de la zone. En YAML pur, la dernière ligne du fichier peut
+        # ne pas se terminer par un retour à la ligne : on en ajoute un, sinon le bloc s'y collerait.
+        if close > 0 and not lines[close - 1].endswith(("\n", "\r")):
+            lines[close - 1] += eol
+        lines[close:close] = block
+        action = ("fichier créé, entrée ajoutée" if plan["created"] else
+                  "ajoutée en fin de document (clé absente)" if plan["pure"] else
+                  "ajoutée à la fin de l'en-tête (clé absente)")
     else:
         end = block_end(lines, plan["key_idx"], close)
         lines[plan["key_idx"]:end + 1] = block
         action = "mise à jour"
-
+ 
     out = ("\ufeff" if plan["bom"] else "") + "".join(lines)
     try:
         with open(plan["path"], "w", encoding="utf-8", newline="") as f:   # newline="" : fins de ligne intactes
@@ -639,7 +667,7 @@ def apply_update(plan, rows):
         die(f"{plan['path']} : écriture impossible ({e.strerror or e}).")
     ok(f"{KEY} {action} dans {plan['path']} : {len(rows)} nouvelles entrées, "
        f"{kept_n} conservées (autres types), {plan['replaced']} anciennes cup/championship remplacées")
-
+    
 
 # =============================================================================
 # Orchestration
