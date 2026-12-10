@@ -14,6 +14,8 @@ Usage :
     python ssh_results.py --league 292,300 --team "Oberwil Rebells 1"
         (les écritures de --league sont équivalentes)
 
+Champ « date » : « JJ.MM.AAAA HH:MM » si le site indique l'heure, « JJ.MM.AAAA » sinon.
+
 Option -o : le fichier indiqué doit être un fichier Markdown (ou autre) dont l'en-tête YAML
 (« front matter », délimité par deux lignes « --- ») existe déjà. Le script y met à jour
 l'entrée « results » et ne touche à rien d'autre (autres clés, commentaires, corps du
@@ -39,7 +41,7 @@ Structure HTML exploitée (vérifiée sur des pages réelles : league=292 et lea
 Chaque match est un lien <a class="resultbox-small-link" href="...?spielnr=NNNN"> ; le numéro
 de match « spielnr » de cette URL est écrit dans le champ « gameNr » de chaque entrée :
 
-    .resultbox-small__item--date       "09.10.2026 20:00"
+    .resultbox-small__item--date       "09.10.2026 20:00" (l'heure peut manquer)
     .resultbox-small__item--league     "National League" / "Coupe Suisse"
     .resultbox-small__item--teamhome   "SV Gals 1" + <div> imbriqué (score « mobile »)
     .resultbox-small__item--teamguest  idem pour l'équipe visiteuse
@@ -140,10 +142,14 @@ def own_text(el):
 
 
 def parse_date(s):
-    """Convertit « 09.10.2026 20:00 » (ou « 09.10.2026 » sans heure) en datetime."""
-    for fmt in ("%d.%m.%Y %H:%M", "%d.%m.%Y"):
+    """
+    Convertit « 09.10.2026 20:00 » (ou « 09.10.2026 » sans heure) en (datetime, has_time).
+    has_time vaut False si le site n'indique pas d'heure (le datetime est alors à 00:00,
+    valeur de repli qui ne doit PAS être écrite dans la sortie).
+    """
+    for fmt, has_time in (("%d.%m.%Y %H:%M", True), ("%d.%m.%Y", False)):
         try:
-            return datetime.strptime(s.strip(), fmt)
+            return datetime.strptime(s.strip(), fmt), has_time
         except ValueError:
             pass
     raise ValueError(f"date illisible : {s!r}")
@@ -170,7 +176,8 @@ def parse_page(html):
     for a in boxes:
         # --- Extraction des champs bruts d'un bloc de match ---------------------
         try:
-            dt = parse_date(a.select_one(".resultbox-small__item--date").get_text(" ", strip=True))
+            dt, has_time = parse_date(
+                a.select_one(".resultbox-small__item--date").get_text(" ", strip=True))
             home = own_text(a.select_one(".resultbox-small__item--teamhome"))
             away = own_text(a.select_one(".resultbox-small__item--teamguest"))
             # Les deux <span> directs de .resultbox-small__score : domicile puis visiteur.
@@ -209,6 +216,7 @@ def parse_page(html):
             "id": spielnr or (dt, home, away),   # repli si l'URL n'a pas de spielnr
             "gameNr": spielnr or "",             # numéro de match du site (chaîne ; vide si absent)
             "dt": dt,
+            "has_time": has_time,                # False si le site n'affiche pas d'heure
             "home": home,
             "away": away,
             "gh": int(scores[0]),                # buts de l'équipe à domicile
@@ -711,7 +719,8 @@ def build_rows(leagues, team, partial, max_pages, delay, fetch=None):
 
         rows.append({
             "dt": g["dt"],                                    # clé de tri (non écrite)
-            "date": g["dt"].strftime("%d.%m.%Y"),
+            # « 31.01.2027 14:00 » si le site donne l'heure, sinon « 31.01.2027 » seul.
+            "date": g["dt"].strftime("%d.%m.%Y %H:%M" if g["has_time"] else "%d.%m.%Y"),
             "opponent": g["away"] if is_home else g["home"],
             "venueType": "domicile" if is_home else "extérieur",
             "type": match_type(g["league"]),
