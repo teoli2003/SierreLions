@@ -15,6 +15,9 @@ Usage :
     python ssh_fixtures.py --league 292,300 --team "Oberwil Rebells 1"
         (les écritures de --league sont équivalentes)
 
+Champ « venueType » : "domicile" si l'équipe demandée figure dans .resultbox-small__item--teamhome,
+"extérieur" si elle figure dans .resultbox-small__item--teamguest.
+
 Option -o : le fichier indiqué doit être un fichier Markdown (ou autre) dont l'en-tête YAML
 (« front matter », délimité par deux lignes « --- ») existe déjà. Le script y met à jour
 l'entrée « fixtures » et ne touche à rien d'autre (autres clés, commentaires, corps du
@@ -347,7 +350,7 @@ def row_lines(r):
     """
     q = lambda s: json.dumps(s, ensure_ascii=False)
     out = [f"  - date: {q(r['date'])}"]
-    for k in ("opponent", "venue", "type", "gameNr"):
+    for k in ("opponent", "venue", "venueType", "type", "gameNr"):
         out.append(f"    {k}: {q(r[k])}")
     return out
 
@@ -708,6 +711,9 @@ def build_rows(leagues, team, partial, max_pages, delay, fetch=None):
             "date": g["dt"].strftime("%d.%m.%Y %H:%M" if g["has_time"] else "%d.%m.%Y"),
             "opponent": opponent,
             "venue": g["venue"],
+            # « domicile » si l'équipe demandée est dans ...--teamhome, « extérieur » si elle est
+            # dans ...--teamguest (is_home prime si --partial fait correspondre les deux).
+            "venueType": "domicile" if is_home else "extérieur",
             "type": match_type(g["league"]),
             "gameNr": g["gameNr"],                            # numéro de match du site
         })
@@ -774,3 +780,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    
