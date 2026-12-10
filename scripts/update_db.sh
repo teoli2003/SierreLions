@@ -3,7 +3,7 @@
 cd "$(dirname "$0")" || exit 1   # les chemins relatifs supposent d'être dans scripts/
 
 TEAMS_FILE="${1:-../data/teams.yaml}"
-OUT_DIR="../data/teams"
+OUT_DIR="../data/teamsData"
 
 ORANGE=$'\033[38;5;208m'
 YELLOW=$'\033[33m'
