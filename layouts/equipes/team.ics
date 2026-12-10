@@ -25,6 +25,7 @@
     {{- $rawOpponent := .opponent | default "Adversaire à définir" -}}
     {{- $opponent := strings.TrimSuffix " 1" $rawOpponent -}}
     {{- $venue := .venue | default "Lieu à confirmer" -}}
+    {{- $venueType := .venueType | default "Inconnu" -}}
     {{- $kind := "Amical" -}}
     {{- if eq .type "championship" -}}
       {{- $kind = "Championnat" -}}
@@ -32,7 +33,7 @@
       {{- $kind = "Coupe" -}}
     {{- end -}}
     {{- $summary := "" -}}
-    {{- if eq $venue "extérieur" -}}
+    {{- if eq $venueType "extérieur" -}}
       {{- $summary = printf "%s – %s" $opponent $team -}}
     {{- else -}}
       {{- $summary = printf "%s – %s" $team $opponent -}}
