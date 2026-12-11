@@ -83,6 +83,9 @@
     <h2 id="teams-title">Nos <span>équipes</span></h2>
     <p>La même passion à tous les niveaux</p>
   </div>
+  {{ with $.OutputFormats.Get "ICS" }}
+      <p>{{ partial "ics-subscribe.html" (dict "url" .RelPermalink "label" "Abonnez-vous au calendrier de toutes les équipes") }}</p>
+  {{ end }}
 
   <div class="team-grid">
     {{ range hugo.Data.teams }}
