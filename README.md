@@ -37,7 +37,7 @@ Le site est généré et hosté sur GitHub et public sous `https://www.sierrelio
 - `documentation/`: fichier pour générar la documentation
 - `layouts/` : HTML/templates Hugo.
 - `layouts/partials/` : éléments réutilisés (header/footer/cards/...).
-- `scripts/`: scripts utilisés par les workflows pour valider les fichiers yaml et pour obtenir des informations de SSH
+- `scripts/`: scripts utilisés par les workflows pour valider les fichiers yaml et pour obtenir des informations de Swiss Street Hockey
 - `static/` : fichiers directement ajoutés au site sans modification (hors minify, éventuellement)
 - `static/css/style.css` : feuille CSS unique.
 - `static/images/` : logo et photos.

@@ -44,11 +44,11 @@
         },
         "league": {
           "type": "integer",
-          "description": "ID du championnat sur le site de la SSH."
+          "description": "ID du championnat sur le site de Swiss Street Hockey."
         },
         "cup": {
           "type": "integer",
-          "description": "ID de la coupe sur le site de la SSH."
+          "description": "ID de la coupe sur le site de Swiss Street Hockey"
         },
         "clubs": {
           "type": "array",

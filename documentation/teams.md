@@ -4,9 +4,9 @@ Cette section explique comment ajouter, modifier ou supprimer une équipe dans l
 
 ### Ajouter ou modifier une équipe
 
-#### 1. Récupérer les identifiants sur le site de SSH
+#### 1. Récupérer les identifiants sur le site de Swiss Street Hockey
 
-Avant de modifier la configuration, rendez-vous sur le site de **SSH (Swiss Street Hockey)** afin de relever les identifiants numériques correspondant à l'équipe :
+Avant de modifier la configuration, rendez-vous sur le site de **Swiss Street Hockey** afin de relever les identifiants numériques correspondant à l'équipe :
 
 * **`league`** : identifiant de la ligue / du championnat dans lequel évolue l'équipe (ex. `292`, `2105`).
 * **`cup`** : identifiant de la coupe si l'équipe participe à une compétition de coupe (ex. `300` ; optionnel si l'équipe n'a pas de coupe associée, comme les catégories jeunes ou vétérans).
@@ -19,7 +19,7 @@ Ajoutez un nouvel élément à la liste dans `data/teams.yaml` (ou modifiez un b
 - title: "Nom affiché de l'équipe"
   description: "Courte présentation de l'équipe."
   page: "identifiant-page"
-  teamName: "Nom officiel de l'équipe chez SSH"
+  teamName: "Nom officiel de l'équipe chez Street Swiss Hockey"
   league: 292
   cup: 300
   clubs: [ "Sierre Lions" ]
@@ -35,9 +35,9 @@ Ajoutez un nouvel élément à la liste dans `data/teams.yaml` (ou modifiez un b
 | `title` | Oui | Titre affiché pour l'équipe. |
 | `description` | Oui | Courte description éditoriale. |
 | `page` | Oui | Nom de la page/fichier Markdown associé (utilisé pour `/content/equipes/$page.md` ou `/content/equipes/$page/`). |
-| `teamName` | Oui | Nom exact de l'équipe tel qu'il apparaît dans les compétitions SSH. |
-| `league` | Oui | Identifiant numérique de la ligue récupéré sur le site de SSH. |
-| `cup` | Non | Identifiant numérique de coupe récupéré sur le site de SSH. |
+| `teamName` | Oui | Nom exact de l'équipe tel qu'il apparaît dans les compétitions de Swiss Street Hockey. |
+| `league` | Oui | Identifiant numérique de la ligue récupéré sur le site de Swiss Street Hockey. |
+| `cup` | Non | Identifiant numérique de coupe récupéré sur le site de Swiss Street Hockey. |
 | `clubs` | Oui | Liste des clubs concernés (ex. `[ "Sierre Lions" ]` ou `[ "Sierre Lions", "SHC Diabla" ]`). |
 | `newsId` | Oui | Identifiant utilisé pour rattacher les actualités de l'équipe (`visibility` dans `data/news.yaml`). |
 | `championship` | Non | Libellé lisible du championnat. |

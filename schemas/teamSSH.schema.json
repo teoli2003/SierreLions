@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Format pour les données des équipes téléchargées depuis SSH: topscorers, classement, calendrier et résultats",
+  "title": "Format pour les données des équipes téléchargées depuis Swiss Street Hockey: topscorers, classement, calendrier et résultats",
   "type": "object",
   "additionalProperties": false,
   "properties": {

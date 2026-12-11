@@ -1,4 +1,4 @@
-name: Update league, fixtures, and team data from SSH site
+name: Update league, fixtures, and team data from Swiss Street Hockey site
 
 on:
   schedule:
