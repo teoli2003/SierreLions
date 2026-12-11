@@ -51,12 +51,56 @@ git config --global user.email "votre.email@exemple.com"
 **Note :** Si le terminal ne répond rien et affiche simplement une nouvelle ligne vide, c'est tout à fait normal : cela signifie que la commande a réussi.
 :::
 
-### Étape 4 : La première connexion à GitHub
+### Étape 4 : Récupérer le projet et se connecter à GitHub
 
-La toute première fois que vous allez récupérer le projet depuis GitHub (avec la commande `git clone`) ou envoyer une modification (avec `git push`), une fenêtre **GitHub** va s'ouvrir automatiquement par-dessus votre écran :
+Pour récupérer le projet sur votre ordinateur et établir la connexion avec GitHub, ouvrez **Git Bash** dans le dossier où vous souhaitez enregistrer le site (par exemple votre dossier *Documents*, en faisant un clic droit dans le dossier puis **Open Git Bash here**).
+
+Tapez ensuite la commande complète suivante et appuyez sur **Entrée** :
+
+```bash
+git clone https://github.com/teoli2003/SierreLions.git
+```
+
+La toute première fois que vous exécutez cette commande (ou lors d'un futur envoi avec `git push`), une fenêtre **GitHub** va s'ouvrir automatiquement par-dessus votre écran :
 
 1. Cliquez sur le bouton bleu **Sign in with your browser** (Se connecter avec votre navigateur).
 2. Votre navigateur web s'ouvre et vous demande d'autoriser *Git Credential Manager* à accéder à votre compte.
 3. Cliquez sur le bouton vert **Authorize git-ecosystem**.
 
-C'est terminé ! Windows a mémorisé votre autorisation de manière sécurisée. Vous n'aurez plus jamais besoin de retaper votre mot de passe pour mettre à jour votre site web.
+C'est terminé ! Le dossier `SierreLions` est maintenant téléchargé sur votre ordinateur et Windows a mémorisé votre autorisation de manière sécurisée. Vous n'aurez plus jamais besoin de retaper votre mot de passe pour mettre à jour votre site web.
+
+---
+
+### Étape 5 : Mettre à jour le projet depuis GitHub
+
+Si des modifications ont été publiées sur GitHub (par vous depuis un autre ordinateur ou par un collaborateur), vous devez mettre à jour votre dossier local avant de commencer à travailler.
+
+Pour cela, ouvrez **Git Bash** directement à l'intérieur de votre dossier `SierreLions` (clic droit dans le dossier > **Open Git Bash here**), puis choisissez l'un des deux cas suivants :
+
+#### Cas 1 : Aucun fichier n'a été modifié sur votre ordinateur (Cas standard)
+
+Si vous n'avez fait aucun changement localement depuis votre dernière synchronisation, il vous suffit de récupérer les nouveautés avec la commande :
+
+```bash
+git pull
+```
+
+Vos fichiers locaux sont maintenant parfaitement à jour avec la version en ligne.
+
+#### Cas 2 : Des fichiers ont été modifiés localement, mais vous souhaitez les écraser
+
+Si vous avez fait des tests ou des modifications sur votre ordinateur dont **vous n'avez plus besoin** (et que vous acceptez de perdre définitivement), Git risque de bloquer le `git pull` classique pour vous protéger. 
+
+Pour forcer votre dossier local à redevenir exactement identique à la version en ligne sur GitHub, exécutez ces deux commandes l'une après l'autre :
+
+```bash
+git fetch origin
+```
+
+```bash
+git reset --hard origin/main
+```
+
+::: warning
+**Attention :** La commande `git reset --hard` supprime définitivement toutes vos modifications locales non sauvegardées. N'utilisez cette méthode que si vous êtes certain de vouloir repartir sur une base propre identique à GitHub.
+:::
