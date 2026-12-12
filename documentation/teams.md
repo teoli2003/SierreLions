@@ -11,6 +11,16 @@ Avant de modifier la configuration, rendez-vous sur le site de **Swiss Street Ho
 * **`league`** : identifiant de la ligue / du championnat dans lequel évolue l'équipe (ex. `292`, `2105`).
 * **`cup`** : identifiant de la coupe si l'équipe participe à une compétition de coupe (ex. `300` ; optionnel si l'équipe n'a pas de coupe associée, comme les catégories jeunes ou vétérans).
 
+Pour trouver ces valeurs, exécutez les opérations suivantes:
+
+1. Allez sur la page: `https:www.swiss-streethockey.ch/fr/game-center`.
+![Menu de sélection de la league sur le site de Swiss Street Hockey](SSH_game_center.png){width=100%}
+2. Sélectionnez la ligue qui vous intéresse en cliquant sur le lien.
+![La ligue _Swiss Cup_ en cours de sélection](Swiss_Cup_selection.png){width=100%}
+3. Attendez qu'elle se soit chargée et le numéro de la ligue, ou de la coupe, s'affichera dans son URL.
+![Le numéro de la ligue dans l'URL](League_number_in_URL.png){width=100%}
+4. Utilisez ensuite ce numéro, ici `300`, dans les points suivants.
+
 #### 2. Ajouter ou mettre à jour l'entrée dans `data/teams.yaml`
 
 Ajoutez un nouvel élément à la liste dans `data/teams.yaml` (ou modifiez un bloc existant) en respectant l'indentation en espaces :
