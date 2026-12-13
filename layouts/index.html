@@ -48,29 +48,81 @@
 
   {{ $premiere := site.GetPage "equipes/premiere" }}
   {{ $title := $premiere.Title }}
-  {{ with index $premiere.Params.fixtures 0 }}
-  <section class="section container" aria-labelledby="match-title">
-    <div class="section-heading"><h2 id="match-title">Le prochain <span>match</span> de la première équipe</h2></div>
-    {{ if in (.venue | default "") "Sierre" }}
-      {{- partial "match-card.html" (dict
-        "type" (.type | default "Amical")
-        "date" (.date | default "À confirmer")
-        "home" (strings.TrimSuffix " 1" $title)
-        "away" (strings.TrimSuffix " 1" .opponent | default "Adversaire à déterminer")
-        "venue" (.venue | default "Lieu à préciser")
-      ) -}}
-    {{ else }}
-      {{- partial "match-card.html" (dict
-        "type" (.type | default "Amical")
-        "date" (.date | default "À confirmer")
-        "home" (strings.TrimSuffix " 1" .opponent | default "Adversaire à déterminer")
-        "away" (strings.TrimSuffix " 1" $title)
-        "venue" (.venue | default "Lieu à préciser")
-      ) -}}
-    {{ end }}
-  </section>
-  {{ end }}
+  {{ $now := now }}
 
+  {{ $upcoming := slice }}
+
+  {{ $yamlFixtures := slice }}
+  {{ with site.Data.teamsData.premiere }}
+    
+    {{ with index . }}
+      {{ $yamlFixtures = .fixtures }}
+    {{ end }}
+
+    {{ $mdFixtures := slice }}
+      {{ with $.Params.fixtures }}
+      {{ $mdFixtures = . }}
+    {{ end }}
+
+    {{ $allFixtures := append $yamlFixtures $mdFixtures }}
+
+    {{/* Parcours unique des fixtures : conversion en date ISO + filtrage matchs passés + préparation tri */}}
+    {{ range $allFixtures }}
+      {{ if .date }}
+        {{ $raw := strings.TrimSpace (printf "%v" .date) }}
+        {{ $parts := split $raw " " }}
+        {{ $dParts := split (index $parts 0) "." }}
+        {{ if eq (len $dParts) 3 }}
+          {{ $day := printf "%02d" (int (strings.TrimPrefix "0" (strings.TrimSpace (index $dParts 0)))) }}
+          {{ $month := printf "%02d" (int (strings.TrimPrefix "0" (strings.TrimSpace (index $dParts 1)))) }}
+          {{ $year := strings.TrimSpace (index $dParts 2) }}
+          {{ $hm := "00:00" }}
+          {{ if ge (len $parts) 2 }}
+            {{ $hm = strings.TrimSpace (index $parts 1) }}
+          {{ end }}
+          {{ $iso := printf "%s-%s-%sT%s:00+01:00" $year $month $day $hm }}
+          {{ $matchDate := time.AsTime $iso }}
+
+          {{ if ge $matchDate.Unix $now.Unix }}
+            {{ $entry := dict
+              "sortKey" (printf "%020d" $matchDate.Unix)
+              "date" .date
+              "opponent" .opponent
+              "venue" .venue
+              "type" .type
+            }}
+            {{ $upcoming = $upcoming | append $entry }}
+          {{ end }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+
+    {{/* Tri chronologique croissant des matchs à venir */}}
+    {{ $sortedUpcoming := sort $upcoming "sortKey" "asc" }}
+  
+    {{ with index $sortedUpcoming 0 }}
+    <section class="section container" aria-labelledby="match-title">
+      <div class="section-heading"><h2 id="match-title">Le prochain <span>match</span> de la première équipe</h2></div>
+      {{ if in (.venue | default "") "Sierre" }}
+        {{- partial "match-card.html" (dict
+          "type" (.type | default "Amical")
+          "date" (.date | default "À confirmer")
+          "home" (strings.TrimSuffix " 1" $title)
+          "away" (strings.TrimSuffix " 1" .opponent | default "Adversaire à déterminer")
+          "venue" (.venue | default "Lieu à préciser")
+        ) -}}
+      {{ else }}
+        {{- partial "match-card.html" (dict
+          "type" (.type | default "Amical")
+          "date" (.date | default "À confirmer")
+          "home" (strings.TrimSuffix " 1" .opponent | default "Adversaire à déterminer")
+          "away" (strings.TrimSuffix " 1" $title)
+          "venue" (.venue | default "Lieu à préciser")
+        ) -}}
+      {{ end }}
+    </section>
+    {{ end }}
+  {{ end }}
   <section class="section container" aria-labelledby="match-title">
     <div class="section-heading"><h2 id="match-title">Notre <span>Palmarès</span></h2></div>
     <ul>
