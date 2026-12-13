@@ -7,7 +7,7 @@
   clubs: [ "Sierre Lions" ]
   newsId: "premier"
   championship: "National League"
-  heroImage: "/images/sierre-lions-logo.svg"
+  heroImage: "/images/SierreLions1.jpeg"
 
 - title: "Réserve"
   description: "Notre deuxième équipe. Le collectif et le plaisir du jeu."
@@ -18,7 +18,7 @@
   clubs: [ "Sierre Lions" ]
   newsId: "equipe2"
   championship: "Classic League Team Ouest"
-  heroImage: "/images/sierre-lions-2-logo.png"
+  heroImage: "/images/SierreLions2.jpeg"
 
 - title: "U18"
   description: "Formation, progression et passion. Pour garçons et filles."
@@ -28,7 +28,7 @@
   clubs: [ "Sierre Lions" ]
   newsId: "U18"
   championship: "Championnat national U18"
-  heroImage: "/images/sierre-lions-u18-logo.png"
+  heroImage: "/images/SierreLionsU18.jpeg"
 
 - title: "U12"
   description: "L'apprentissage! En collaboration avec Dorénaz. Pour garçons et filles."
